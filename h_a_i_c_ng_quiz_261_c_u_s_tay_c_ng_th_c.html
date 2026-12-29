@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hóa Đại Cương — Quiz 261 Câu &amp; Sổ Tay Công Thức</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 45%, #eff6ff 100%);
+    min-height: 100vh;
+    color: #0f172a;
+  }
+  .opt-btn {
+    transition: all 0.16s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #0d9488;
+    background-color: #f0fdfa;
+  }
+  .opt-correct {
+    border-color: #16a34a !important;
+    background-color: #f0fdf4 !important;
+    color: #14532d !important;
+  }
+  .opt-wrong {
+    border-color: #dc2626 !important;
+    background-color: #fef2f2 !important;
+    color: #7f1d1d !important;
+  }
+  .opt-dim {
+    opacity: 0.65;
+  }
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .formula-chip {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .nav-pill-active {
+    background-color: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+  }
+  .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+</style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-900">
+
+<!-- Top Header -->
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+    <button id="brandBtn" class="flex items-center gap-2.5 text-left group shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+        </svg>
+      </div>
+      <div class="hidden sm:block">
+        <div class="text-sm font-extrabold text-slate-900 leading-tight">Hóa Đại Cương</div>
+        <div class="text-[11px] font-medium text-teal-700 leading-tight">261 câu gốc · 8 chương</div>
+      </div>
+    </button>
+
+    <!-- Nav Tabs -->
+    <nav class="flex items-center gap-1 overflow-x-auto scroll-thin py-0.5" aria-label="Chế độ học">
+      <button data-tab="chapters" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Chương</button>
+      <button data-tab="review" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">
+        Câu sai <span id="reviewBadge" class="ml-0.5 inline-flex items-center justify-center px-1.5 py-0.2 rounded-full text-[11px] bg-rose-100 text-rose-700 font-bold">0</span>
+      </button>
+      <button data-tab="exam" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Thi 40 câu</button>
+      <button data-tab="formulas" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100">Công thức</button>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800" title="Số câu đã làm đúng">
+        <span id="hudMastered">0/261</span>
+      </div>
+      <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800" title="Chuỗi trả lời đúng liên tiếp">
+        <span>🔥</span><span id="hudStreak">0</span>
+      </div>
+      <button id="soundToggleBtn" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition" title="Bật/tắt âm thanh">
+        <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+        <svg id="soundOffIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+  <!-- VIEW 1: CHAPTERS HOME -->
+  <section id="viewChapters" class="fade-in">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Bộ 261 câu Hóa Đại Cương</h1>
+        <p class="text-sm text-slate-600 mt-1">Nguyên văn đề gửi sinh viên · Mỗi câu đều gắn sẵn <strong>công thức cốt lõi &amp; mẹo nhớ nhanh</strong>.</p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="text-right">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Tiến độ thuộc</div>
+          <div id="homePctText" class="text-lg font-extrabold text-teal-700">0%</div>
+        </div>
+        <div class="w-16 h-16 relative">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
+            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.2"/>
+            <path id="homeRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-dasharray="0, 100" stroke-linecap="round"/>
+          </svg>
+          <span id="homeDoneCount" class="absolute inset-0 flex items-center justify-center text-xs font-extrabold text-slate-800">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2 text-xs text-slate-600">
+        <button id="practiceAllBtn" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-sm transition">Luyện ngẫu nhiên cả 261 câu</button>
+        <button id="continueBtn" class="hidden px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold transition">Học tiếp</button>
+      </div>
+      <button id="resetProgressBtn" class="text-xs font-medium text-slate-500 hover:text-rose-600 transition underline underline-offset-2">Đặt lại tiến độ</button>
+    </div>
+
+    <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3.5"></div>
+  </section>
+
+  <!-- VIEW 2: QUIZ RUNNER -->
+  <section id="viewQuiz" class="hidden fade-in">
+    <!-- Quiz Sub-bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition">
+        <span>←</span><span id="backLabel">Về danh sách chương</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div id="examTimerWrap" class="hidden px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-extrabold tabular-nums">
+          ⏱ <span id="examTimer">45:00</span>
+        </div>
+        <button id="toggleAlwaysFormulaBtn" class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition bg-white border-slate-200 text-slate-700 hover:bg-teal-50">
+          👁 Hiện sẵn công thức
+        </button>
+        <button id="toggleGridBtn" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          ☰ Danh sách câu
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Number Grid -->
+    <div id="questionGridPanel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 mb-3.5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-slate-700">Chuyển nhanh đến câu</span>
+        <div class="flex items-center gap-3 text-[11px] text-slate-500">
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>Đúng</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i>Sai</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></i>Đánh dấu</span>
+        </div>
+      </div>
+      <div id="questionGrid" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto scroll-thin"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden mb-4">
+      <div id="quizProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <!-- Quiz Card -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-md p-4 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qChapterBadge" class="px-2.5 py-1 rounded-full text-xs font-bold text-white bg-teal-600">Chương 1</span>
+          <span id="qCounterBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Câu 1 / 35</span>
+          <span id="qNoteBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">⚠️ Đề gốc có lưu ý</span>
+        </div>
+        <button id="bookmarkBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-amber-50 text-xs font-semibold text-slate-600 transition">
+          <span id="bookmarkIcon">☆</span><span>Đánh dấu</span>
+        </button>
+      </div>
+
+      <!-- Optional Always-On Formula Banner -->
+      <div id="alwaysFormulaBox" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm text-teal-900">
+        <span class="font-bold text-teal-700">📌 Công thức: </span>
+        <span id="alwaysFormulaText" class="formula-chip font-semibold"></span>
+      </div>
+
+      <!-- Question Text -->
+      <div id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></div>
+
+      <!-- Hint Button (Before answering) -->
+      <div id="hintWrap" class="mb-4">
+        <button id="hintBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 transition">
+          💡 Gợi ý công thức <span class="text-[10px] font-medium opacity-75">(phím G)</span>
+        </button>
+        <div id="hintBox" class="hidden mt-2 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-semibold formula-chip"></div>
+      </div>
+
+      <!-- Options -->
+      <div id="optionsContainer" class="grid grid-cols-1 gap-2.5"></div>
+
+      <!-- Answer Feedback + Formula & Explanation -->
+      <div id="feedbackBox" class="hidden mt-5 rounded-2xl border p-4 sm:p-5 fade-in">
+        <div id="feedbackHeader" class="flex items-center gap-2 font-extrabold text-sm sm:text-base mb-2.5"></div>
+        <div class="rounded-xl bg-white/90 border border-slate-200/80 p-3 mb-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700 mb-0.5">Công thức / Quy tắc nhớ nhanh</div>
+          <div id="feedbackFormula" class="text-sm font-bold text-slate-900 formula-chip"></div>
+        </div>
+        <div id="feedbackExplain" class="text-sm text-slate-700 leading-relaxed"></div>
+        <div id="feedbackNote" class="hidden mt-2 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5"></div>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button id="prevBtn" class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 disabled:opacity-40 transition">← Câu trước</button>
+        <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
+          Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">A-D</kbd> chọn · <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">G</kbd> gợi ý · <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">→</kbd> tiếp
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="finishExamBtn" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-bold text-white shadow-sm transition">Nộp bài</button>
+          <button id="nextBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-sm font-bold text-white shadow-sm transition">Câu tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: REVIEW MISTAKES & BOOKMARKS -->
+  <section id="viewReview" class="hidden fade-in">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Kho câu sai &amp; đánh dấu</h2>
+        <p class="text-sm text-slate-600 mt-0.5">Tập trung luyện lại những câu bạn hay nhầm cho đến khi thuộc hẳn.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="startReviewBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm disabled:opacity-40 transition">Luyện ngay</button>
+      </div>
+    </div>
+    <div id="reviewList" class="space-y-2.5"></div>
+  </section>
+
+  <!-- VIEW 4: EXAM SETUP / RESULT -->
+  <section id="viewExam" class="hidden fade-in">
+    <div id="examSetupCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center max-w-2xl mx-auto">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-4">📝</div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Thi thử Hóa Đại Cương</h2>
+      <p class="text-sm text-slate-600 mt-2">Bốc ngẫu nhiên <strong>40 câu</strong> trải đều cả 8 chương từ bộ đề gốc 261 câu. Có đồng hồ đếm ngược 45 phút và thống kê điểm theo từng chương.</p>
+      <div class="grid grid-cols-3 gap-3 my-6 text-center">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-lg font-extrabold text-indigo-700">40</div>
+          <div class="text-xs text-slate-500 font-medium">Số câu</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-lg font-extrabold text-indigo-700">45′</div>
+          <div class="text-xs text-slate-500 font-medium">Thời gian</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-lg font-extrabold text-indigo-700">10</div>
+          <div class="text-xs text-slate-500 font-medium">Thang điểm</div>
+        </div>
+      </div>
+      <button id="startExamBtn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md transition">Bắt đầu thi thử</button>
+    </div>
+
+    <div id="examResultCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-2xl mx-auto">
+      <div class="text-center mb-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Kết quả thi thử</div>
+        <div id="examScoreBig" class="text-5xl font-extrabold text-slate-900">0.0</div>
+        <div id="examScoreSub" class="text-sm text-slate-600 mt-1">Đúng 0 / 40 câu</div>
+      </div>
+      <div id="examBreakdown" class="space-y-2 mb-6"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button id="reviewExamWrongBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Xem lại câu sai</button>
+        <button id="retakeExamBtn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Thi đề mới</button>
+        <button id="examBackHomeBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">Về trang chủ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: FORMULA CHEAT SHEET -->
+  <section id="viewFormulas" class="hidden fade-in">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Sổ tay công thức &amp; mẹo nhớ 8 chương</h2>
+        <p class="text-sm text-slate-600">Lướt nhanh trước giờ vào phòng thi — gõ từ khóa để lọc tức thì.</p>
+      </div>
+      <input id="formulaSearch" type="text" placeholder="Tìm công thức (VD: Nernst, pH, MO, Cr)..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+    </div>
+    <div id="formulaList" class="space-y-4"></div>
+  </section>
+
+</main>
+
+<!-- Confirm Reset Modal -->
+<div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+    <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Đặt lại toàn bộ tiến độ?</h3>
+    <p class="text-sm text-slate-600 mb-5">Mọi câu đã làm đúng, câu sai, đánh dấu và chuỗi đúng sẽ quay về 0. Hành động này không thể hoàn tác.</p>
+    <div class="flex items-center justify-end gap-2">
+      <button id="cancelResetBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Hủy</button>
+      <button id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white">Xóa &amp; làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+<script>
+const DATA = {"chapters": [{"id": 1, "name": "Cấu tạo nguyên tử", "short": "Cấu tạo nguyên tử", "color": "#0d9488", "formulaSummary": "e_max lớp = 2n² | phân lớp = 2(2l+1) | n > l | -l ≤ m_l ≤ l | λ = h/(mv)", "cheatsheet": [{"title": "Số obitan & electron tối đa", "formula": "1 lớp (n): n² obitan, 2n² electron<br>1 phân lớp (l): (2l+1) obitan, 2(2l+1) electron", "tip": "Tên lớp đếm từ K: K(1) – L(2) – M(3) – N(4) – O(5). Số e luôn gấp đôi số obitan."}, {"title": "Điều kiện số lượng tử (n, l, m_l)", "formula": "0 ≤ l ≤ n − 1 &nbsp;|&nbsp; −l ≤ m_l ≤ +l", "tip": "Chữ cái s – p – d – f – g ứng với 0 – 1 – 2 – 3 – 4. Phải có n > l (1p, 2d, 3f không tồn tại!)."}, {"title": "Bước sóng de Broglie", "formula": "λ = h / (m · v)", "tip": "h = 6,6256×10⁻³⁴ J·s | m_e = 9,109×10⁻³¹ kg | Đổi 10⁻¹⁰ m = 0,1 nm."}, {"title": "Thứ tự mức năng lượng & ngoại lệ", "formula": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ ...", "tip": "Dưới 18e điền thẳng. Từ 19e trở lên điền 4s trước 3d rồi gom lại. Ngoại lệ: Cr (Z=24): 3d⁵4s¹; Cu (Z=29): 3d¹⁰4s¹."}, {"title": "Nguyên lý Pauli & Quy tắc Hund", "formula": "Pauli: không có 2e trùng cả 4 số lượng tử<br>Hund: số e độc thân là lớn nhất", "tip": "Electron hóa trị của nguyên tố s, p = tổng số e ở lớp ngoài cùng."}]}, {"id": 2, "name": "Liên kết hóa học & Cấu tạo phân tử", "short": "Liên kết & MO", "color": "#2563eb", "formulaSummary": "N = (n − n*)/2 | Δχ ≥ 1,7 (ion) | Thuận từ (e độc thân) | Nghịch từ (ghép đôi)", "cheatsheet": [{"title": "Phân loại liên kết theo hiệu độ âm điện", "formula": "Δχ = |χ_A − χ_B|", "tip": "Δχ ≥ 1,7 → Liên kết ion (NaCl, KBr). Hai phi kim giống nhau (O₂, N₂) → Cộng hóa trị."}, {"title": "Lai hóa & Hình học phân tử", "formula": "sp (thẳng): CO₂, C₂H₂ | sp² (tam giác): AB₃ | sp³ (tứ diện): CH₄, NH₃, NH₄⁺, H₂O", "tip": "Liên kết đơn: 1σ. Đôi: 1σ + 1π. Ba: 1σ + 2π."}, {"title": "Phương pháp MO — Bậc liên kết N", "formula": "N = ½ (n − n*)", "tip": "n: số e ở MO liên kết (không có *). n*: số e ở MO phản liên kết (có dấu *). N càng lớn → độ bền & năng lượng tăng, chiều dài giảm."}, {"title": "Thứ tự mức năng lượng MO", "formula": "≤ 14e (C₂, N₂, CO): σ_s < σ_s* < π_x=π_y < σ_z < π_x*=π_y* < σ_z*<br>> 14e (O₂, F₂): σ_s < σ_s* < σ_z < π_x=π_y < π_x*=π_y* < σ_z*", "tip": "Nguyên tử độ âm điện lớn hơn vẽ ở mức năng lượng thấp hơn trên giản đồ MO."}, {"title": "Từ tính (Thuận từ / Nghịch từ)", "formula": "Còn e độc thân → Thuận từ<br>Tất cả ghép đôi → Nghịch từ", "tip": "O₂, NO thuận từ. C₂, N₂, F₂ nghịch từ."}]}, {"id": 3, "name": "Nguyên lý I Nhiệt động học & Nhiệt hóa học", "short": "Nguyên lý I & ΔH", "color": "#ea580c", "formulaSummary": "ΔH°_pư = ΣΔH°_s(sp) − ΣΔH°_s(cđ) | ΔH°_T = ΔH°_298 + ∫ΔC_p dT | ΔH<0 tỏa, >0 thu", "cheatsheet": [{"title": "Hệ nhiệt động & Quá trình", "formula": "Đẳng nhiệt (T=const) | Đẳng tích (V=const) | Đẳng áp (P=const) | Đoạn nhiệt (Q=0)", "tip": "Hệ kín: không trao đổi chất, có trao đổi năng lượng. Hệ cô lập: không trao đổi cả hai."}, {"title": "Dấu của hiệu ứng nhiệt ΔH", "formula": "ΔH < 0: Phản ứng tỏa nhiệt<br>ΔH > 0: Phản ứng thu nhiệt", "tip": "ΔH đẳng áp chỉ phụ thuộc trạng thái đầu & cuối, không phụ thuộc đường đi."}, {"title": "Tính ΔH° theo sinh nhiệt & thiêu nhiệt", "formula": "Theo sinh nhiệt: ΔH°_pư = Σc·ΔH°_s(sp) − Σa·ΔH°_s(cđ)<br>Theo thiêu nhiệt: ΔH°_pư = Σa·ΔH°_c(cđ) − Σc·ΔH°_c(sp)", "tip": "Sinh nhiệt (ΔH°_s) của đơn chất bền = 0. Nhớ đảo chiều khi đề cho thiêu nhiệt!"}, {"title": "Định luật Kirchhoff", "formula": "ΔH°_T = ΔH°_298 + ∫(298→T) ΔC°_p dT", "tip": "ΔC°_p = Σc·C°_p(sp) − Σa·C°_p(cđ)."}]}, {"id": 4, "name": "Nguyên lý II Nhiệt động học", "short": "Nguyên lý II (ΔS, ΔG)", "color": "#9333ea", "formulaSummary": "ΔG = ΔH − T·ΔS | ΔS° = ΣS°(sp) − ΣS°(cđ) | ΔG < 0: tự xảy ra (chiều thuận)", "cheatsheet": [{"title": "Entropi (S) & Độ hỗn loạn", "formula": "S(khí) > S(lỏng) > S(rắn)<br>ΔS°_pư = Σc·S°(sp) − Σa·S°(cđ)", "tip": "Entropi đặc trưng cho mức độ hỗn loạn phân tử của hệ. Chú ý đơn vị S° thường là J/(mol·K)!"}, {"title": "Thế đẳng nhiệt đẳng áp (G)", "formula": "ΔG = ΔH − T·ΔS", "tip": "Khi tính ΔG nhớ đổi ΔS từ J/K sang kJ/K (chia 1000) để cùng đơn vị với ΔH (kJ)."}, {"title": "Dự đoán chiều hướng phản ứng", "formula": "ΔG < 0: tự xảy ra theo chiều thuận (hỗn hợp không bền)<br>ΔG > 0: chiều nghịch (không tự xảy ra)<br>ΔG = 0: trạng thái cân bằng", "tip": "ΔG°_s,298 của đơn chất bền = 0."}, {"title": "Tính ΔG° từ sinh nhiệt tự do", "formula": "ΔG°_pư = Σc·ΔG°_s(sp) − Σa·ΔG°_s(cđ)", "tip": "Đừng quên nhân hệ số cân bằng của phương trình phản ứng."}]}, {"id": 5, "name": "Cân bằng hóa học", "short": "Cân bằng hóa học", "color": "#0284c7", "formulaSummary": "K_c = [C]^c[D]^d / [A]^a[B]^b | K_p = P_C^c P_D^d / P_A^a P_B^b | ΔG° = −RT·lnK_p", "cheatsheet": [{"title": "Hằng số cân bằng K_c & K_p", "formula": "K_c = ([C]^c[D]^d) / ([A]^a[B]^b)<br>K_p = (P_C^c·P_D^d) / (P_A^a·P_B^b)", "tip": "KHÔNG đưa chất rắn/lỏng nguyên chất vào biểu thức K_p (chỉ lấy chất khí). Hằng số K chỉ phụ thuộc nhiệt độ!"}, {"title": "Nguyên lý Le Chatelier", "formula": "Tăng T → theo chiều thu nhiệt (ΔH > 0)<br>Tăng P → theo chiều giảm số mol khí<br>Tăng [chất] → theo chiều giảm chất đó", "tip": "Nếu Δn_khí = 0 (VD: CO + H₂O ⇌ CO₂ + H₂) thì áp suất không ảnh hưởng."}, {"title": "Liên hệ nhiệt động & K_p", "formula": "ΔG° = −R·T·lnK_p  ⇔  K_p = 10^(−ΔG° / 2,303RT)<br>ln(K₂/K₁) = −(ΔH°/R)·(1/T₂ − 1/T₁)", "tip": "Phương trình khí lý tưởng: PV = nRT (R = 0,082 L·atm/(mol·K), T = t°C + 273)."}]}, {"id": 6, "name": "Động hóa học", "short": "Động hóa học", "color": "#dc2626", "formulaSummary": "v = k[A]^m[B]^n (bậc = m+n) | v₂ = γ^((T₂−T₁)/10)·v₁ | ln(k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁)", "cheatsheet": [{"title": "Định luật tác dụng khối lượng", "formula": "v = k · [A]^m · [B]^n &nbsp;|&nbsp; Bậc phản ứng = m + n", "tip": "m, n là giá trị thực nghiệm (chỉ bằng hệ số khi là phản ứng đơn giản). KHÔNG viết chất rắn vào biểu thức v."}, {"title": "Quy tắc Van 't Hoff", "formula": "v₂ = v₁ · γ^((T₂ − T₁)/10)", "tip": "Mỗi khi tăng 10°C, tốc độ phản ứng tăng γ lần. VD: tăng 30°C tăng 27 lần → γ³ = 27 → γ = 3."}, {"title": "Phương trình Arrhenius", "formula": "ln(k₂ / k₁) = −(E_a / R) · (1/T₂ − 1/T₁)", "tip": "R = 8,314 J/(mol·K), E_a tính bằng J/mol. (Lưu ý: Câu 7 trong đề gốc bị tô đỏ nhầm đáp án A sai dấu!)."}, {"title": "Chất xúc tác", "formula": "Giảm năng lượng hoạt hóa E_a → tăng tốc độ v", "tip": "Xúc tác KHÔNG làm thay đổi ΔH, ΔG và hằng số cân bằng K_cb."}]}, {"id": 7, "name": "Dung dịch", "short": "Dung dịch & pH", "color": "#16a34a", "formulaSummary": "Axit mạnh: pH = −lgC_A | Bazơ mạnh: pH = 14 + lgC_B | Đệm: pH = pK_a + lg(C_m/C_a)", "cheatsheet": [{"title": "Công thức pH cơ bản", "formula": "Axit mạnh: pH = −lg C_A<br>Bazơ mạnh: pH = 14 + lg C_B<br>[H₃O⁺]·[OH⁻] = 10⁻¹⁴ (25°C)", "tip": "Axit yếu: pH = ½(pK_a − lg C_a). Bazơ yếu: pH = 14 − ½(pK_b − lg C_b). pK_a + pK_b = 14."}, {"title": "Dung dịch đệm", "formula": "Đệm axit: pH = pK_a + lg(C_muối / C_axit)<br>Đệm bazơ: pOH = pK_b + lg(C_muối / C_bazơ) → pH = 14 − pOH", "tip": "Khi C_m / C_a = 0,1 → lg(0,1) = −1."}, {"title": "Thủy phân muối & Tích số tan", "formula": "NH₄Cl → môi trường axit | CH₃COONa → môi trường bazơ<br>BaSO₄: T = S² → S = √T", "tip": "K_s > T → xuất hiện kết tủa. Thêm ion cùng tên (KI vào PbI₂) → độ tan giảm."}, {"title": "Hệ phân tán & Đương lượng gam", "formula": "Hệ keo: 10⁻⁹ m → 10⁻⁷ m | Nhũ tương: lỏng / lỏng<br>Đương lượng gam E = M / n (H₂SO₄: 98/2 = 49)", "tip": "Pha loãng giảm nồng độ 10 lần: lấy 1 phần dung dịch + 9 phần nước."}]}, {"id": 8, "name": "Các quá trình điện hóa", "short": "Điện hóa & Nernst", "color": "#4f46e5", "formulaSummary": "E° = π°₊ − π°₋ | π = π° + (0,059/n)·lg[oxh]/[kh] | ΔG = −nFE", "cheatsheet": [{"title": "Suất điện động & Chiều phản ứng", "formula": "E° = π°₊ − π°₋ (π°₊ > π°₋)<br>ΔG = −n · F · E", "tip": "E > 0: phản ứng thuận tự phát. E < 0: chiều nghịch. E = 0: cân bằng. R = 8,314 J/mol·K, F = 96500 C."}, {"title": "Phương trình Nernst (25°C)", "formula": "Tổng quát: π = π° + (RT/nF)·ln([oxh]/[kh])<br>Ở 25°C: π = π° + (0,059/n)·lg([oxh]/[kh])", "tip": "Với kim loại M^(n+)/M: π = π° + (0,059/n)·lg[M^(n+)]. Chú ý dấu lg (cơ số 10) đi với 0,059!"}, {"title": "Quy tắc cực & phản ứng oxi hóa – khử", "formula": "Anot: luôn xảy ra OXI HÓA<br>Catot: luôn xảy ra KHỬ", "tip": "Trong pin Galvani: cực (+) có π° lớn hơn (catot), cực (−) có π° nhỏ hơn (anot). Dòng điện đi từ Cu → Zn (e đi ngược lại)."}, {"title": "Điện phân dung dịch CuSO₄", "formula": "Cực dương bằng Cu → Cu tan ra<br>Cực trơ graphit → Cu bám vào cực âm", "tip": "Cặp có π° lớn hơn (oxh mạnh) phản ứng với dạng khử của cặp có π° nhỏ hơn."}]}], "questions": [{"id": "c1_1", "ch": 1, "num": 1, "text": "Hạt nào sau đây là hạt nhỏ nhất của nguyên tố hoá học không thể phân chia nhỏ hơn được nữa về mặt hoá học.", "opts": ["Phân tử", "Nguyên tử", "Ion", "Tất cả các phương án"], "ans": 1, "formula": "Nguyên tử = hạt nhỏ nhất của nguyên tố hóa học", "explain": "Trong phản ứng hóa học, nguyên tử không bị phân chia nhỏ hơn nữa (phân tử có thể tách thành nguyên tử).", "note": ""}, {"id": "c1_2", "ch": 1, "num": 2, "text": "Cấu trúc nguyên tử gồm có:", "opts": ["Hai phần: hạt nhân và proton", "Hạt nhân (gồm proton, nơtron) và lớp vỏ electron", "Ba thành phần: proton, nơtron và lớp vỏ", "Hai phần: hạt nhân và nơtron"], "ans": 1, "formula": "Nguyên tử = Hạt nhân (p, n) + Lớp vỏ (e)", "explain": "Cấu trúc chuẩn của nguyên tử gồm 2 phần chính: hạt nhân mang điện dương (gồm proton, nơtron) và lớp vỏ electron mang điện âm.", "note": ""}, {"id": "c1_3", "ch": 1, "num": 3, "text": "Phương án nào sau đây đúng nhất và đầy đủ nhất về tính chất của ánh sáng:", "opts": ["Lưỡng tính sóng – hạt", "Tính chất sóng", "Tính chất hạt", "Lưỡng tính sóng"], "ans": 0, "formula": "Ánh sáng có lưỡng tính sóng – hạt", "explain": "Ánh sáng vừa thể hiện tính chất sóng (giao thoa, nhiễu xạ) vừa thể hiện tính chất hạt (quang điện).", "note": ""}, {"id": "c1_4", "ch": 1, "num": 4, "text": "Công thức nào sau đây tính số electron tối đa trong một lớp:", "opts": ["e<sub>max</sub> = 2n", "e<sub>max</sub> = 2.(2.l+1)", "e<sub>max</sub> = n<sup>2</sup>", "e<sub>max</sub> = 2.n<sup>2</sup>"], "ans": 3, "formula": "e_max (1 lớp) = 2·n²", "explain": "Một lớp có n² obitan, mỗi obitan chứa tối đa 2 electron nên cả lớp chứa tối đa 2n² electron.", "note": ""}, {"id": "c1_5", "ch": 1, "num": 5, "text": "Công thức nào sau đây tính số electron tối đa trong một phân lớp:", "opts": ["e<sub>max</sub> = 2n", "e<sub>max</sub> = 2.(2.l+1)", "e<sub>max</sub> = (2.l+1)", "e<sub>max</sub> = 2.n<sup>2</sup>"], "ans": 1, "formula": "e_max (1 phân lớp) = 2·(2l + 1)", "explain": "Một phân lớp có (2l + 1) obitan, mỗi obitan chứa tối đa 2 electron nên tối đa 2(2l + 1) electron.", "note": ""}, {"id": "c1_6", "ch": 1, "num": 6, "text": "Phân lớp 5d có thể chứa được tối đa bao nhiêu electron:", "opts": ["2", "6", "10", "8"], "ans": 2, "formula": "s: 2 | p: 6 | d: 10 | f: 14", "explain": "Phân lớp d có l = 2 → e_max = 2(2×2 + 1) = 10 electron (không phụ thuộc số lớp 5 đứng trước).", "note": ""}, {"id": "c1_7", "ch": 1, "num": 7, "text": "Phân lớp 4f có thể chứa được tối đa bao nhiêu electron:", "opts": ["2", "6", "14", "10"], "ans": 2, "formula": "s: 2 | p: 6 | d: 10 | f: 14", "explain": "Phân lớp f có l = 3 → e_max = 2(2×3 + 1) = 14 electron.", "note": ""}, {"id": "c1_8", "ch": 1, "num": 8, "text": "Lớp M có n = 3 có thể chứa được tối đa bao nhiêu electron:", "opts": ["14", "9", "18", "7"], "ans": 2, "formula": "e_max = 2·n² (K=1, L=2, M=3, N=4)", "explain": "Thay n = 3 vào công thức: e_max = 2 × 3² = 18 electron.", "note": ""}, {"id": "c1_9", "ch": 1, "num": 9, "text": "Bước sóng liên kết với chuyển động của electron có khối lượng 9,109.10<sup>−31</sup> kg, chuyển động với vận tốc 10<sup>6</sup> m/s là: (biết hằng số Plank h = 6,6256×10<sup>−34</sup> J.s):", "opts": ["0,7274×10<sup>−9</sup> m", "7,274×10<sup>−9</sup> m", "0,7274×10<sup>−6</sup> m", "0,7274×10<sup>−9</sup> nm"], "ans": 0, "formula": "λ = h / (m · v)", "explain": "λ = (6,6256×10⁻³⁴) / (9,109×10⁻³¹ × 10⁶) ≈ 7,274×10⁻¹⁰ m = 0,7274×10⁻⁹ m → Chọn A.", "note": ""}, {"id": "c1_10", "ch": 1, "num": 10, "text": "Cho biết các trạng thái nào tồn tại trong các trạng thái sau:", "opts": ["5s, 5p", "2f, 3g", "1p, 2d", "Tất cả các trạng thái đều tồn tại"], "ans": 0, "formula": "Điều kiện tồn tại: n > l (s=0, p=1, d=2, f=3, g=4)", "explain": "5s (5 > 0) và 5p (5 > 1) thỏa mãn. Loại 2f (2<3), 3g (3<4), 1p (1=1), 2d (2=2).", "note": ""}, {"id": "c1_11", "ch": 1, "num": 11, "text": "Giá trị nào sau đây là giá trị của hằng số Plank trong phương trình tính bước sóng liên kết với chuyển động của vi hạt λ = h / (m.v):", "opts": ["h = 6,6256×10<sup>−34</sup> (J.s)", "h = 9,11×10<sup>−31</sup> (J.s)", "h = 3×10<sup>8</sup> (J.s)", "h = 6,6256×10<sup>−31</sup> (J.s)"], "ans": 0, "formula": "Hằng số Planck: h = 6,6256 × 10⁻³⁴ J·s", "explain": "9,11×10⁻³¹ kg là khối lượng electron; 3×10⁸ m/s là tốc độ ánh sáng.", "note": ""}, {"id": "c1_12", "ch": 1, "num": 12, "text": "Mô hình nguyên tử nào đã được sử dụng để tính năng lượng của electron trên các lớp khác nhau", "opts": ["Bohr", "Rutherford", "Dalton", "Thompson"], "ans": 0, "formula": "Mô hình Bohr → tính năng lượng electron theo lớp n", "explain": "Bohr đưa ra tiên đề về các quỹ đạo dừng (lớp K, L, M, N...) có năng lượng xác định.", "note": ""}, {"id": "c1_13", "ch": 1, "num": 13, "text": "Bộ số lượng tử nào trong các bộ số sau tồn tại:", "opts": ["n=3; l=3; m<sub>l</sub>=2", "n=3; l=2; m<sub>l</sub>=3", "n=3; l=2; m<sub>l</sub>=−3", "n=3; l=2; m<sub>l</sub>=−2"], "ans": 3, "formula": "0 ≤ l ≤ n−1 và −l ≤ m_l ≤ +l", "explain": "A sai vì l=n; B sai vì m_l > l; C sai vì m_l < −l. D có 2 ≤ 2 và −2 ≤ −2 ≤ 2 → đúng.", "note": ""}, {"id": "c1_14", "ch": 1, "num": 14, "text": "Bộ số lượng tử nào trong các bộ số sau tồn tại:", "opts": ["n=3; l=1; m<sub>l</sub>=2", "n=3; l=1; m<sub>l</sub>=−2", "n=2; l=2; m<sub>l</sub>=−3", "n=1; l=0; m<sub>l</sub>=0"], "ans": 3, "formula": "0 ≤ l ≤ n−1 và −l ≤ m_l ≤ +l", "explain": "D (n=1, l=0, m_l=0) chính là obitan 1s. A, B có |m_l| > l; C có l = n.", "note": ""}, {"id": "c1_15", "ch": 1, "num": 15, "text": "Cấu hình nào trong số các cấu hình sau là chính xác khi biểu diễn lớp vỏ electron của nguyên tử có Z = 12", "opts": ["1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>3</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>"], "ans": 1, "formula": "Tổng số mũ = Z = 12; s ≤ 2, p ≤ 6", "explain": "2 + 2 + 6 + 2 = 12 → B. Loại A (3s³ vượt trần 2), C (11e), D (10e).", "note": ""}, {"id": "c1_16", "ch": 1, "num": 16, "text": "Ứng với phân lớp 5p, có thể rút ra được các bộ số lượng tử nào trong các bộ số sau đây", "opts": ["n=5; l=1; m<sub>l</sub> = 0, 1, −1", "n=5; l=2; m<sub>l</sub> = 0, 1, 2, −1, −2", "n=5; l=0; m<sub>l</sub> = 0, 1, 2, −1, −2", "n=5; l=1; m<sub>l</sub> = 0, 1"], "ans": 0, "formula": "Phân lớp p: l = 1 → m_l ∈ {−1, 0, +1}", "explain": "5p có n = 5, l = 1 nên m_l nhận đủ 3 giá trị: −1, 0, +1.", "note": ""}, {"id": "c1_17", "ch": 1, "num": 17, "text": "Ứng với phân lớp 5d, có thể rút ra được các bộ số lượng tử nào trong các bộ số sau đây", "opts": ["n=5; l=2; m<sub>l</sub> = 0, 1, −1, −2, 2", "n=5; l=2; m<sub>l</sub> = 0, 1, 2", "n=5; l=1; m<sub>l</sub> = 0, 1, 2, −1, −2", "n=5; l=2; m<sub>l</sub> = 0, 1"], "ans": 0, "formula": "Phân lớp d: l = 2 → m_l ∈ {−2, −1, 0, +1, +2}", "explain": "5d có n = 5, l = 2 nên m_l nhận đủ 5 giá trị: −2, −1, 0, 1, 2.", "note": ""}, {"id": "c1_18", "ch": 1, "num": 18, "text": "Hàm sóng Ψ<sub>n,l,m<sub>l</sub></sub> nào dưới đây biểu diễn trạng thái của electron trong phân lớp 3p:", "opts": ["Ψ<sub>3,2,0</sub>; Ψ<sub>3,2,1</sub>; Ψ<sub>3,2,−1</sub>", "Ψ<sub>3,1,2</sub>; Ψ<sub>3,1,−2</sub>; Ψ<sub>3,1,0</sub>", "Ψ<sub>3,1,0</sub>; Ψ<sub>3,1,1</sub>; Ψ<sub>3,1,−1</sub>", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "Ψ_{n, l, m_l} với 3p: n=3, l=1, m_l = −1, 0, 1", "explain": "Chỉ cần ghép đúng bộ (3, 1, 0), (3, 1, 1), (3, 1, −1) → Chọn C.", "note": ""}, {"id": "c1_19", "ch": 1, "num": 19, "text": "Hàm sóng Ψ<sub>n,l,m<sub>l</sub></sub> nào dưới đây biểu diễn trạng thái của electron trong phân lớp 2p:", "opts": ["Ψ<sub>2,2,0</sub>; Ψ<sub>2,2,1</sub>; Ψ<sub>2,2,−1</sub>", "Ψ<sub>2,0,0</sub>; Ψ<sub>2,0,−1</sub>; Ψ<sub>2,0,1</sub>", "Ψ<sub>2,1,0</sub>; Ψ<sub>2,1,1</sub>; Ψ<sub>2,1,−1</sub>", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "Ψ_{n, l, m_l} với 2p: n=2, l=1, m_l = −1, 0, 1", "explain": "Ghép đúng (2, 1, 0), (2, 1, 1), (2, 1, −1) → Chọn C.", "note": ""}, {"id": "c1_20", "ch": 1, "num": 20, "text": "Cho lớp electron N, trong lớp N có bao nhiêu obitan, lớp N chứa được tối đa bao nhiêu electron?", "opts": ["16 obitan, 16 electron", "16 obitan, 32 electron", "8 obitan, 16 electron", "32 obitan, 16 electron"], "ans": 1, "formula": "Lớp N (n=4): n² obitan | 2n² electron", "explain": "Đếm K(1)-L(2)-M(3)-N(4) → n=4. Số obitan = 4² = 16; e_max = 2×16 = 32 → Chọn B.", "note": ""}, {"id": "c1_21", "ch": 1, "num": 21, "text": "Cho biết các trạng thái nào tồn tại trong các trạng thái sau:", "opts": ["5s<sup>2</sup>; 5p<sup>5</sup>", "4f<sup>16</sup>; 3f<sup>2</sup>", "1p; 2d", "2s<sup>3</sup>; 4p<sup>7</sup>"], "ans": 0, "formula": "Qua 2 cửa: n > l và số mũ ≤ (2, 6, 10, 14)", "explain": "5s² (5>0, 2≤2) và 5p⁵ (5>1, 5≤6) đều hợp lệ. Loại B (4f¹⁶>14, 3f sai), C (1p, 2d), D (2s³>2, 4p⁷>6).", "note": ""}, {"id": "c1_22", "ch": 1, "num": 22, "text": "Nhận xét nào sau đây là chính xác về cấu hình của nguyên tử N (Z=7):", "opts": ["Nguyên tử N có 3 lớp electron", "Nguyên tử N có 7 electron hoá trị", "Nguyên tử N có 5 electron hoá trị", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "N (Z=7): 1s² 2s² 2p³ → 2 lớp, 5 e hóa trị", "explain": "Lớp ngoài cùng là lớp 2 (2s²2p³) có 2 + 3 = 5 electron hóa trị (không phải cả 7e).", "note": ""}, {"id": "c1_23", "ch": 1, "num": 23, "text": "Cấu hình nào được viết sau đây là chính xác cho nguyên tử Cr (Z=24):", "opts": ["1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>4</sup>4s<sup>2</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>5</sup>4s<sup>1</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>6</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>6</sup>"], "ans": 1, "formula": "Ngoại lệ bán bão hòa: Cr (Z=24) → 3d⁵ 4s¹", "explain": "Để đạt phân lớp 3d bán bão hòa (bền hơn), 1e chuyển từ 4s sang 3d: 3d⁴4s² → 3d⁵4s¹.", "note": ""}, {"id": "c1_24", "ch": 1, "num": 24, "text": "Cấu hình nào được viết sau đây là chính xác cho nguyên tử Cu (Z=29):", "opts": ["1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>9</sup>4s<sup>2</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>10</sup>4s<sup>1</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>11</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>11</sup>"], "ans": 1, "formula": "Ngoại lệ bão hòa: Cu (Z=29) → 3d¹⁰ 4s¹", "explain": "Để đạt phân lớp 3d bão hòa bền, 1e chuyển từ 4s sang 3d: 3d⁹4s² → 3d¹⁰4s¹.", "note": ""}, {"id": "c1_25", "ch": 1, "num": 25, "text": "Biết O<sup>2−</sup> có cấu hình phân lớp ngoài cùng là 2p<sup>6</sup>, cấu hình nào sau đây là cấu hình của lớp vỏ electron nguyên tử O:", "opts": ["1s<sup>2</sup>2s<sup>2</sup>2p<sup>4</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>2</sup>"], "ans": 0, "formula": "O + 2e → O²⁻ (10e) ⇒ O có 10 − 2 = 8e", "explain": "Bớt đi 2e từ 1s²2s²2p⁶ ta được cấu hình nguyên tử O: 1s²2s²2p⁴.", "note": ""}, {"id": "c1_26", "ch": 1, "num": 26, "text": "Phương án nào sau đây có nội dung đúng và đủ nhất về tính chất của vi hạt (VD: electron):", "opts": ["Tính chất sóng", "Tính chất hạt", "Lưỡng tính sóng", "Lưỡng tính sóng – hạt"], "ans": 3, "formula": "Vi hạt (electron) có lưỡng tính sóng – hạt", "explain": "Tương tự ánh sáng, mọi vi hạt chuyển động đều mang cả tính chất sóng và hạt (hệ thức de Broglie).", "note": ""}, {"id": "c1_27", "ch": 1, "num": 27, "text": "Công thức nào sau đây biểu diễn hệ thức Debroglie:", "opts": ["λ = h / (m.v)", "λ = h / m", "λ = h / v", "Tất cả các đáp án đều sai"], "ans": 0, "formula": "Hệ thức de Broglie: λ = h / (m·v)", "explain": "Bước sóng liên kết tỉ lệ nghịch với động lượng p = m·v của hạt.", "note": ""}, {"id": "c1_28", "ch": 1, "num": 28, "text": "Để electron tồn tại trong một phân lớp của một lớp, các số lượng tử biểu diễn trạng thái tồn tại của electron đó phải thỏa mãn điều kiện nào sau đây:", "opts": ["n > l", "l ≤ n−1; −l ≤ m<sub>l</sub> ≤ l", "m<sub>l</sub> > l", "m<sub>l</sub> = ±l"], "ans": 1, "formula": "0 ≤ l ≤ n−1 và −l ≤ m_l ≤ +l", "explain": "Đáp án B bao quát đầy đủ cả điều kiện của l và m_l.", "note": ""}, {"id": "c1_29", "ch": 1, "num": 29, "text": "Để electron tồn tại trong một phân lớp của một lớp, các điều kiện nào sau đây là chính xác nhất:", "opts": ["l ≤ n−1; e ≤ e<sub>max</sub>", "l ≤ n−1; −l ≤ m<sub>l</sub> ≤ l; e ≤ e<sub>max</sub>", "n > l; e ≤ e<sub>max</sub>; m<sub>l</sub> = ±l", "m<sub>l</sub> = ±l; l = n−1"], "ans": 1, "formula": "l ≤ n−1; −l ≤ m_l ≤ l; e ≤ e_max", "explain": "Đầy đủ cả 3 ràng buộc về l, m_l và số electron tối đa trong phân lớp.", "note": ""}, {"id": "c1_30", "ch": 1, "num": 30, "text": "Nhận xét nào sau đây là đúng:", "opts": ["Electron được xếp vào hạt nhân", "Electron và nơtron được xếp vào lớp vỏ", "Electron trong nguyên tử được xếp vào các lớp và phân lớp theo trình tự mức năng lượng từ thấp đến cao", "Số electron trong nguyên tử lớn hơn số proton của nguyên tử đó"], "ans": 2, "formula": "Nguyên lý vững bền: điền e từ năng lượng thấp → cao", "explain": "Nguyên tử trung hòa điện nên số electron bằng số proton; electron chỉ nằm ở lớp vỏ.", "note": ""}, {"id": "c1_31", "ch": 1, "num": 31, "text": "Phát biểu nào sau đây là nội dung của nguyên lý loại trừ Pauli:", "opts": ["Trạng thái tồn tại của electron trong nguyên tử được mô tả bằng hàm sóng", "Ba số lượng tử n, l, m<sub>l</sub> cho biết trạng thái tồn tại của electron trong nguyên tử", "Không có hai electron nào trong một nguyên tử có thể có tất cả bốn số lượng tử giống nhau", "Trong nguyên tử, hai electron có thể có tất cả bốn số lượng tử giống nhau"], "ans": 2, "formula": "Pauli: không có 2e trùng cả 4 số lượng tử (n, l, m_l, m_s)", "explain": "Hệ quả: mỗi obitan chứa tối đa 2 electron có spin ngược nhau (+1/2 và −1/2).", "note": ""}, {"id": "c1_32", "ch": 1, "num": 32, "text": "Theo quy tắc Hund, khi các electron được phân bố vào các orbital có mức năng lượng bằng nhau, thì các electron sẽ phân bố sao cho:", "opts": ["Số electron độc thân là lớn nhất", "Số eletron độc thân là nhỏ nhất", "Phân bố tùy ý", "Tất cả các phương án đều sai"], "ans": 0, "formula": "Quy tắc Hund: tổng spin cực đại (nhiều e độc thân nhất)", "explain": "Electron sẽ điền riêng lẻ vào từng obitan trước khi bắt đầu ghép đôi.", "note": ""}, {"id": "c1_33", "ch": 1, "num": 33, "text": "Bộ số lượng tử nào trong các bộ số sau tồn tại:", "opts": ["n=4; l=3; m<sub>l</sub>=4", "n=4; l=4; m<sub>l</sub>=3", "n=4; l=2; m<sub>l</sub>=−2", "n=4; l=3; m<sub>l</sub>=−4"], "ans": 2, "formula": "0 ≤ l ≤ n−1 và −l ≤ m_l ≤ +l", "explain": "C (n=4, l=2, m_l=−2) hợp lệ vì 2 ≤ 3 và −2 ∈ [−2, 2].", "note": ""}, {"id": "c1_34", "ch": 1, "num": 34, "text": "Cấu hình nào trong số các cấu hình sau là chính xác khi biểu diễn lớp vỏ electron của nguyên tử có Z = 15", "opts": ["1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>3</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3d<sup>3</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>5</sup>", "1s<sup>2</sup>2s<sup>2</sup>2p<sup>11</sup>"], "ans": 0, "formula": "1s² 2s² 2p⁶ 3s² 3p³ (tổng = 15)", "explain": "C, D vi phạm số e tối đa của s (2) và p (6). B nhảy cóc bỏ qua 3p.", "note": ""}, {"id": "c1_35", "ch": 1, "num": 35, "text": "Ứng với phân lớp 6s, có thể rút ra được các bộ số lượng tử nào trong các bộ số sau đây:", "opts": ["n=6; l=1; m<sub>l</sub> = 0, 1, −1", "n=6; l=0; m<sub>l</sub> = 0", "n=6; l=0; m<sub>l</sub> = 0, 1, −1", "n=6; l=1; m<sub>l</sub> = 0, 1, −1"], "ans": 1, "formula": "Phân lớp s: l = 0 ⇒ m_l chỉ nhận duy nhất giá trị 0", "explain": "6s có n = 6, l = 0, m_l = 0 → Chọn B.", "note": ""}, {"id": "c2_1", "ch": 2, "num": 1, "text": "Liên kết hóa học trong phân tử NaCl thuộc loại nào? Biết giá trị độ âm điện của Na và Cl lần lượt là 0,93 và 3,16.", "opts": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết kim loại", "Liên kết hydro"], "ans": 1, "formula": "Δχ ≥ 1,7 ⇒ Liên kết ion", "explain": "Δχ = |3,16 − 0,93| = 2,23 > 1,7 → Liên kết ion.", "note": ""}, {"id": "c2_2", "ch": 2, "num": 2, "text": "Liên kết hóa học trong phân tử KBr thuộc loại nào? Biết giá trị độ âm điện của K và Br lần lượt là 0,82 và 2,96.", "opts": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết kim loại", "Liên kết hydro"], "ans": 1, "formula": "Δχ ≥ 1,7 ⇒ Liên kết ion", "explain": "Δχ = |2,96 − 0,82| = 2,14 > 1,7 → Liên kết ion.", "note": ""}, {"id": "c2_3", "ch": 2, "num": 3, "text": "Liên kết hóa học trong phân tử O<sub>2</sub> thuộc loại nào?", "opts": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết kim loại", "Liên kết hydro"], "ans": 0, "formula": "2 nguyên tử phi kim giống nhau (Δχ = 0) ⇒ CHT không phân cực", "explain": "Giữa 2 nguyên tử O dùng chung cặp electron → Liên kết cộng hóa trị.", "note": ""}, {"id": "c2_4", "ch": 2, "num": 4, "text": "Liên kết hóa học trong phân tử N<sub>2</sub> thuộc loại nào?", "opts": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết kim loại", "Liên kết hydro"], "ans": 0, "formula": "2 nguyên tử phi kim giống nhau (Δχ = 0) ⇒ CHT không phân cực", "explain": "Giữa 2 nguyên tử N là liên kết ba cộng hóa trị bền.", "note": ""}, {"id": "c2_5", "ch": 2, "num": 5, "text": "Theo thuyết lai hóa, kiểu lai hóa sp<sup>3</sup> được hình thành do sự tổ hợp của:", "opts": ["1 orbital s với 2 orbital p", "1 orbital s với 3 orbital p", "1 orbital s với 1 orbital p", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "sp³ = 1 AO s + 3 AO p", "explain": "Tạo ra 4 orbital lai hóa sp³ hướng về 4 đỉnh tứ diện đều.", "note": ""}, {"id": "c2_6", "ch": 2, "num": 6, "text": "Trong phân tử metan (CH<sub>4</sub>), nguyên tử C có trạng thái lai hóa nào? Cho biết Cacbon có Z = 6.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "Số miền e quanh C = 4 (4 liên kết σ) ⇒ sp³", "explain": "Phân tử CH₄ có dạng tứ diện đều, C ở trạng thái lai hóa sp³.", "note": ""}, {"id": "c2_7", "ch": 2, "num": 7, "text": "Trong phân tử axetilen (C<sub>2</sub>H<sub>2</sub>), nguyên tử C có trạng thái lai hóa nào? Cho biết Cacbon có Z = 6.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "sp<sup>3</sup> và sp"], "ans": 2, "formula": "H−C≡C−H: mỗi C có 2 liên kết σ ⇒ lai hóa sp", "explain": "Cấu trúc thẳng, góc liên kết 180°, C lai hóa sp.", "note": ""}, {"id": "c2_8", "ch": 2, "num": 8, "text": "Biết nguyên tử A có độ âm điện lớn hơn nguyên tử B. Trên giản đồ MO của phân tử AB, nguyên tử A được biểu diễn như thế nào so với nguyên tử B?", "opts": ["Thấp hơn", "Bằng nhau", "Cao hơn", "Có thể thấp hơn hoặc cao hơn"], "ans": 0, "formula": "Độ âm điện càng lớn → mức năng lượng AO càng thấp", "explain": "Trên giản đồ MO, nguyên tử A hút e mạnh hơn nên đặt ở mức năng lượng thấp hơn B.", "note": ""}, {"id": "c2_9", "ch": 2, "num": 9, "text": "Theo phương pháp MO, trong công thức tính chỉ số liên kết N sau đây: N = ½.(n − n*) thì “n*” có ý nghĩa gì?", "opts": ["Số electron chiếm các MO liên kết", "Số electron chiếm các MO phản liên kết", "Tổng số electron trong phân tử", "Tất cả các đáp án đều đúng."], "ans": 1, "formula": "N = ½(n − n*): n là MO liên kết, n* là MO phản liên kết", "explain": "Ký hiệu dấu sao (*) luôn chỉ các orbital phản liên kết.", "note": ""}, {"id": "c2_10", "ch": 2, "num": 10, "text": "Biết cấu hình MO của phân tử AB như sau: σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>. Kết luận nào sau đây về từ tính của phân tử AB là chính xác?", "opts": ["Thuận từ", "Nghịch từ", "Có thể thuận từ hoặc nghịch từ", "Không thể kết luận được"], "ans": 0, "formula": "Có electron độc thân ⇒ Thuận từ", "explain": "Có 2 electron độc thân ở π_x*¹ và π_y*¹ nên phân tử thuận từ.", "note": ""}, {"id": "c2_11", "ch": 2, "num": 11, "text": "Biết cấu hình MO của phân tử AB như sau: σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>2</sup> = π<sub>y</sub>*<sup>1</sup>. Chỉ số liên kết của phân tử AB có giá trị nào sau đây?", "opts": ["1,0", "1,5", "2,0", "2,5"], "ans": 1, "formula": "N = ½(n − n*)", "explain": "Số e liên kết n = 2(σ_s) + 2(σ_z) + 4(π_x,y) = 8. Số e phản liên kết n* = 2(σ_s*) + 3(π*) = 5. ⇒ N = (8 − 5)/2 = 1,5.", "note": ""}, {"id": "c2_12", "ch": 2, "num": 12, "text": "Liên kết cộng hóa trị được hình thành giữa hai nguyên tử loại nào sau đây?", "opts": ["Kim loại với kim loại", "Phi kim với phi kim", "Kim loại với phi kim", "Tất cả các đáp án đều đúng."], "ans": 1, "formula": "Phi kim + Phi kim ⇒ Liên kết cộng hóa trị", "explain": "Hai nguyên tử phi kim có độ âm điện tương đương nhau nên dùng chung electron.", "note": ""}, {"id": "c2_13", "ch": 2, "num": 13, "text": "Trong dung dịch, liên kết hình thành giữa phân tử nước (H<sub>2</sub>O) và phân tử rượu etylic (C<sub>2</sub>H<sub>5</sub>OH) thuộc loại nào sau đây?", "opts": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết hydro", "Liên kết kim loại"], "ans": 2, "formula": "Nhóm −OH tạo liên kết hydro liên phân tử với H₂O", "explain": "Vì cả hai đều có H gắn trực tiếp với nguyên tử O có độ âm điện lớn.", "note": ""}, {"id": "c2_14", "ch": 2, "num": 14, "text": "Độ bền của liên kết hóa học tăng khi:", "opts": ["Năng lượng liên kết tăng", "Độ dài liên kết giảm", "Độ bội liên kết tăng", "Tất cả các đáp án đều đúng"], "ans": 3, "formula": "Bậc liên kết ↑ ⇒ Độ bền ↑, Năng lượng ↑, Độ dài ↓", "explain": "Cả ba phát biểu A, B, C đều đúng với quy luật độ bền liên kết.", "note": ""}, {"id": "c2_15", "ch": 2, "num": 15, "text": "Theo thuyết lai hóa, nguyên tử A trong phân tử AB<sub>3</sub> có kiểu lai hóa sp<sup>2</sup> thì phân tử AB<sub>3</sub> có dạng nào?", "opts": ["Đường thẳng", "Tam giác", "Tứ diện", "Vuông"], "ans": 1, "formula": "sp → thẳng | sp² → tam giác phẳng | sp³ → tứ diện", "explain": "3 orbital lai hóa sp² nằm trong cùng một mặt phẳng, góc 120° tạo hình tam giác đều.", "note": ""}, {"id": "c2_16", "ch": 2, "num": 16, "text": "Trong phân tử amoniac (NH<sub>3</sub>), nguyên tử N có trạng thái lai hóa nào? Cho biết Nitơ có Z = 7.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "sp<sup>3</sup> và sp<sup>2</sup>"], "ans": 0, "formula": "Tổng miền e = liên kết σ + cặp e tự do", "explain": "NH₃ có 3 liên kết σ + 1 cặp e chưa liên kết = 4 → lai hóa sp³ (hình chóp tam giác).", "note": ""}, {"id": "c2_17", "ch": 2, "num": 17, "text": "Trong ion amoni (NH<sub>4</sub><sup>+</sup>), nguyên tử N có trạng thái lai hóa nào? Cho biết Nitơ có Z = 7.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "Không xác định được"], "ans": 0, "formula": "NH₄⁺ có 4 liên kết σ quanh N ⇒ sp³", "explain": "Ion NH₄⁺ có dạng tứ diện đều, nguyên tử N lai hóa sp³.", "note": ""}, {"id": "c2_18", "ch": 2, "num": 18, "text": "Trong phân tử butin-1 (CH≡C-CH<sub>2</sub>-CH<sub>3</sub>), nguyên tử C có trạng thái lai hóa nào? Cho biết Cacbon có Z = 6.", "opts": ["sp<sup>3</sup> và sp<sup>2</sup>", "sp<sup>2</sup> và sp", "sp<sup>3</sup> và sp", "Chỉ có lai hóa sp"], "ans": 2, "formula": "C nối ba: sp | C nối đôi: sp² | C nối đơn: sp³", "explain": "CH≡C− (2 nguyên tử C lai hóa sp) và −CH₂−CH₃ (2 nguyên tử C lai hóa sp³).", "note": ""}, {"id": "c2_19", "ch": 2, "num": 19, "text": "Trong phân tử axetilen (C<sub>2</sub>H<sub>2</sub>), số liên kết σ hình thành giữa hai nguyên tử Cacbon là:", "opts": ["1", "2", "3", "4"], "ans": 0, "formula": "Liên kết ba (≡) gồm đúng 1 liên kết σ và 2 liên kết π", "explain": "Giữa 2 nguyên tử bất kỳ luôn chỉ có tối đa 1 liên kết σ.", "note": ""}, {"id": "c2_20", "ch": 2, "num": 20, "text": "Theo phương pháp MO, thứ tự mức năng lượng của các MO như sau: σ<sub>s</sub> < σ<sub>s</sub>* < π<sub>x</sub> = π<sub>y</sub> < σ<sub>z</sub> < π<sub>x</sub>* = π<sub>y</sub>* < σ<sub>z</sub>*, đúng trong phân tử nào sau đây?", "opts": ["N<sub>2</sub>", "O<sub>2</sub>", "F<sub>2</sub>", "FO"], "ans": 0, "formula": "Trộn s–p (tổng e ≤ 14): π_x = π_y nằm dưới σ_z", "explain": "N₂ có 14e (10e hóa trị) nên áp dụng thứ tự π_x = π_y < σ_z → Chọn A.", "note": ""}, {"id": "c2_21", "ch": 2, "num": 21, "text": "Theo phương pháp MO, thứ tự mức năng lượng của các MO như sau: σ<sub>s</sub> < σ<sub>s</sub>* < σ<sub>z</sub> < π<sub>x</sub> = π<sub>y</sub> < π<sub>x</sub>* = π<sub>y</sub>* < σ<sub>z</sub>*, đúng trong phân tử nào sau đây?", "opts": ["C<sub>2</sub>", "N<sub>2</sub>", "FO", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "Không trộn s–p (tổng e > 14): σ_z nằm dưới π_x = π_y", "explain": "C₂ (12e) và N₂ (14e) đều có π dưới σ_z. FO (9+8 = 17e > 14) có σ_z dưới π → Chọn C.", "note": ""}, {"id": "c2_22", "ch": 2, "num": 22, "text": "Theo phương pháp MO, khi chỉ số liên kết tăng thì kết luận nào sau đây là đúng?", "opts": ["Độ bền liên kết giảm", "Chiều dài liên kết tăng", "Năng lượng liên kết tăng", "Tất cả các đáp án đều đúng."], "ans": 2, "formula": "N ↑ ⇒ Độ bền ↑, Năng lượng liên kết ↑, Chiều dài ↓", "explain": "Liên kết càng bội càng bền, càng khó phá vỡ nên năng lượng liên kết tăng.", "note": ""}, {"id": "c2_23", "ch": 2, "num": 23, "text": "Cho biết C có Z = 6. Dựa trên phương pháp MO, cho biết cấu trúc electron của phân tử C<sub>2</sub> là:", "opts": ["σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>1</sup> π<sub>x</sub>*<sup>1</sup>"], "ans": 2, "formula": "C₂ có 8e hóa trị (2×4): điền σ_s² σ_s*² π_x² = π_y²", "explain": "C₂ thuộc nhóm trộn s–p nên 4e cuối điền vào π_x = π_y (hết 8e).", "note": ""}, {"id": "c2_24", "ch": 2, "num": 24, "text": "Cho biết F có Z = 9. Dựa trên phương pháp MO, cho biết cấu trúc electron của phân tử F<sub>2</sub> là:", "opts": ["σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>2</sup> = π<sub>y</sub>*<sup>2</sup> σ<sub>z</sub>*<sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>2</sup> = π<sub>y</sub>*<sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>2</sup> = π<sub>y</sub>*<sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>"], "ans": 1, "formula": "F₂ có 14e hóa trị (2×7), không trộn s–p (σ_z < π)", "explain": "Đếm đủ 2+2+2+4+4 = 14e hóa trị và σ_z đứng trước π → Chọn B.", "note": ""}, {"id": "c2_25", "ch": 2, "num": 25, "text": "Cho biết O có Z = 8, C có Z = 6. Dựa trên phương pháp MO, cho biết cấu trúc electron của phân tử CO là:", "opts": ["σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>"], "ans": 0, "formula": "CO đồng electron với N₂ (10e hóa trị) ⇒ π_x=π_y < σ_z", "explain": "C (4e) + O (6e) = 10e hóa trị → σ_s² σ_s*² π_x² = π_y² σ_z² (N = 3, rất bền).", "note": ""}, {"id": "c2_26", "ch": 2, "num": 26, "text": "Cho biết O có Z = 8, N có Z = 7. Dựa trên phương pháp MO, cho biết cấu trúc electron của phân tử NO là:", "opts": ["σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>1</sup> π<sub>x</sub>*<sup>1</sup> = π<sub>y</sub>*<sup>1</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub>*<sup>2</sup> = π<sub>y</sub>*<sup>2</sup>", "σ<sub>s</sub><sup>2</sup> σ<sub>s</sub>*<sup>2</sup> σ<sub>z</sub><sup>2</sup> π<sub>x</sub><sup>2</sup> = π<sub>y</sub><sup>2</sup> π<sub>x</sub>*<sup>1</sup>"], "ans": 0, "formula": "NO có 11e hóa trị (5+6), N = 2,5, thuận từ", "explain": "Theo giáo trình Hóa đại cương Việt Nam có trộn s–p khi có N → chọn A (π dưới σ_z). Một số tài liệu tính tổng e = 15 > 14 thì chọn D.", "note": "Câu có 2 quy ước (A theo giáo trình trộn s–p với N; D theo mốc tổng e > 14)."}, {"id": "c2_27", "ch": 2, "num": 27, "text": "Trong phân tử nước (H<sub>2</sub>O) nguyên tử O có trạng thái lai hóa nào? Cho biết Oxi có Z = 8.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "sp<sup>3</sup> và sp"], "ans": 0, "formula": "H₂O: 2 liên kết σ + 2 cặp e tự do = 4 ⇒ sp³", "explain": "Do lực đẩy của 2 cặp e tự do, phân tử H₂O có dạng góc (~104,5°).", "note": ""}, {"id": "c2_28", "ch": 2, "num": 28, "text": "Trong phân tử CO<sub>2</sub>, nguyên tử C có trạng thái lai hóa nào? Cho biết Cacbon có Z = 6, Oxi có Z = 8.", "opts": ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "Không xác định được"], "ans": 2, "formula": "O=C=O: C có 2 liên kết σ ⇒ lai hóa sp (thẳng 180°)", "explain": "Không còn cặp e tự do trên C nên phân tử CO₂ thẳng hàng.", "note": ""}, {"id": "c2_29", "ch": 2, "num": 29, "text": "Trong số các hỗn hợp chất lỏng sau, trường hợp nào 2 chất lỏng hoàn toàn không tan lẫn? (Cho biết độ âm điện của O, Cl, C, H lần lượt là: 3,44; 3,16; 2,55; 2,20)", "opts": ["Rượu etylic (C<sub>2</sub>H<sub>5</sub>OH) và nước", "Benzen (C<sub>6</sub>H<sub>6</sub>) và nước", "Axit clohydic (HCl) và nước", "Axit axetic (CH<sub>3</sub>COOH) và nước"], "ans": 1, "formula": "Chất phân cực tan trong dung môi phân cực", "explain": "Benzen (C₆H₆) là chất không phân cực, nước phân cực mạnh nên không tan lẫn vào nhau.", "note": ""}, {"id": "c2_30", "ch": 2, "num": 30, "text": "Trong số các hỗn hợp chất lỏng sau, trường hợp nào 2 chất lỏng tan lẫn hoàn toàn được? (Cho biết độ âm điện của O, C, H lần lượt là: 3,44; 2,55; 2,20)", "opts": ["Rượu etylic (C<sub>2</sub>H<sub>5</sub>OH) và nước", "Benzen (C<sub>6</sub>H<sub>6</sub>) và nước", "Heptan (C<sub>7</sub>H<sub>16</sub>) và nước", "Octan (C<sub>8</sub>H<sub>18</sub>) và nước"], "ans": 0, "formula": "C₂H₅OH tạo liên kết hydro với H₂O ⇒ tan vô hạn", "explain": "Các hydrocacbon (benzen, heptan, octan) không phân cực nên không tan trong nước.", "note": ""}, {"id": "c2_31", "ch": 2, "num": 31, "text": "Theo phương pháp MO, trong công thức tính chỉ số liên kết N sau đây: N = ½.(n − n*) thì “n” có ý nghĩa gì?", "opts": ["Số electron chiếm các MO liên kết", "Số electron chiếm các MO phản liên kết", "Tổng số electron trong phân tử", "Tất cả các đáp án đều đúng."], "ans": 0, "formula": "N = ½(n − n*): n là MO liên kết", "explain": "Đối chiếu với Câu 9 (n* là MO phản liên kết).", "note": ""}, {"id": "c2_32", "ch": 2, "num": 32, "text": "Cho biết F có Z = 9. Dựa trên phương pháp MO, cho biết độ bền liên kết thay đổi như thế nào khi phân tử F<sub>2</sub> mất đi 1 electron?", "opts": ["Độ bền tăng", "Độ bền không đổi", "Độ bền giảm", "Không so sánh được"], "ans": 0, "formula": "Mất e ở MO phản liên kết (π*) ⇒ N tăng ⇒ độ bền tăng", "explain": "F₂ (N=1) → F₂⁺ (mất 1e ở π*, n* giảm 1 → N=1,5) ⇒ độ bền tăng.", "note": ""}, {"id": "c2_33", "ch": 2, "num": 33, "text": "Cho biết F có Z = 9. Dựa trên phương pháp MO, cho biết chiều dài liên kết thay đổi như thế nào khi phân tử F<sub>2</sub> mất đi 1 electron?", "opts": ["Chiều dài liên kết tăng", "Chiều dài liên kết không đổi", "Chiều dài liên kết giảm", "Không so sánh được"], "ans": 2, "formula": "N tăng (1 → 1,5) ⇒ độ bền tăng ⇒ chiều dài giảm", "explain": "Chiều dài liên kết tỉ lệ nghịch với bậc liên kết N.", "note": ""}, {"id": "c2_34", "ch": 2, "num": 34, "text": "Cho biết F có Z = 9. Dựa trên phương pháp MO, cho biết từ tính thay đổi như thế nào khi phân tử F<sub>2</sub> nhận thêm 1 electron?", "opts": ["Từ thuận từ thành nghịch từ", "Từ tính không đổi", "Từ nghịch từ thành thuận từ", "Tất cả các đáp án trên đều đúng"], "ans": 2, "formula": "F₂ (chẵn e, ghép đôi hết: nghịch từ) → F₂⁻ (lẻ e: thuận từ)", "explain": "F₂ nhận 1e vào σ_z*¹ tạo 1 electron độc thân → chuyển sang thuận từ.", "note": ""}, {"id": "c2_35", "ch": 2, "num": 35, "text": "Cho biết O có Z = 8, N có Z = 7. Dựa trên phương pháp MO, cho biết từ tính thay đổi như thế nào khi phân tử NO nhận thêm 2 electron?", "opts": ["Từ thuận từ thành nghịch từ", "Từ tính không đổi", "Từ nghịch từ thành thuận từ", "Tất cả các đáp án trên đều đúng"], "ans": 1, "formula": "NO (π_x*¹: thuận từ) → NO²⁻ (π_x*² π_y*¹: vẫn còn 1e độc thân)", "explain": "Cả NO lẫn NO²⁻ đều có 1 electron độc thân nên đều thuận từ (từ tính không đổi).", "note": ""}, {"id": "c2_36", "ch": 2, "num": 36, "text": "Theo phương pháp MO, thứ tự sắp xếp theo chiều dài liên kết tăng dần của các phân tử và ion N<sub>2</sub>, N<sub>2</sub><sup>+</sup>, N<sub>2</sub><sup>−</sup> như sau:", "opts": ["N<sub>2</sub><sup>+</sup> < N<sub>2</sub> < N<sub>2</sub><sup>−</sup>", "N<sub>2</sub><sup>−</sup> < N<sub>2</sub> < N<sub>2</sub><sup>+</sup>", "N<sub>2</sub><sup>+</sup> = N<sub>2</sub><sup>−</sup> < N<sub>2</sub>", "N<sub>2</sub> < N<sub>2</sub><sup>+</sup> = N<sub>2</sub><sup>−</sup>"], "ans": 3, "formula": "N(N₂)=3 > N(N₂⁺)=2,5 = N(N₂⁻)=2,5", "explain": "Bậc liên kết lớn nhất thì chiều dài ngắn nhất: N₂ < N₂⁺ = N₂⁻.", "note": ""}, {"id": "c2_37", "ch": 2, "num": 37, "text": "Theo phương pháp MO, thứ tự sắp xếp theo độ bền liên kết tăng dần của các phân tử và ion N<sub>2</sub>, N<sub>2</sub><sup>+</sup>, N<sub>2</sub><sup>−</sup> như sau:", "opts": ["N<sub>2</sub><sup>+</sup> < N<sub>2</sub> < N<sub>2</sub><sup>−</sup>", "N<sub>2</sub><sup>−</sup> < N<sub>2</sub> < N<sub>2</sub><sup>+</sup>", "N<sub>2</sub><sup>+</sup> = N<sub>2</sub><sup>−</sup> < N<sub>2</sub>", "N<sub>2</sub> < N<sub>2</sub><sup>+</sup> = N<sub>2</sub><sup>−</sup>"], "ans": 2, "formula": "N(N₂⁺) = N(N₂⁻) = 2,5 < N(N₂) = 3", "explain": "Độ bền tăng dần theo bậc liên kết N: N₂⁺ = N₂⁻ < N₂.", "note": ""}, {"id": "c2_38", "ch": 2, "num": 38, "text": "Theo phương pháp MO, thứ tự sắp xếp theo độ bền liên kết tăng dần của các phân tử và ion O<sub>2</sub>, O<sub>2</sub><sup>+</sup>, O<sub>2</sub><sup>−</sup> như sau:", "opts": ["O<sub>2</sub><sup>+</sup> < O<sub>2</sub> < O<sub>2</sub><sup>−</sup>", "O<sub>2</sub><sup>−</sup> < O<sub>2</sub> < O<sub>2</sub><sup>+</sup>", "O<sub>2</sub><sup>+</sup> = O<sub>2</sub><sup>−</sup> < O<sub>2</sub>", "O<sub>2</sub> < O<sub>2</sub><sup>+</sup> = O<sub>2</sub><sup>−</sup>"], "ans": 1, "formula": "N(O₂⁻)=1,5 < N(O₂)=2 < N(O₂⁺)=2,5", "explain": "Thêm e vào π* làm giảm N; bớt e khỏi π* làm tăng N.", "note": ""}, {"id": "c2_39", "ch": 2, "num": 39, "text": "Theo phương pháp MO, thứ tự sắp xếp theo chiều dài liên kết tăng dần của các phân tử và ion O<sub>2</sub>, O<sub>2</sub><sup>+</sup>, O<sub>2</sub><sup>−</sup> như sau:", "opts": ["O<sub>2</sub><sup>+</sup> < O<sub>2</sub> < O<sub>2</sub><sup>−</sup>", "O<sub>2</sub><sup>−</sup> < O<sub>2</sub> < O<sub>2</sub><sup>+</sup>", "O<sub>2</sub><sup>+</sup> = O<sub>2</sub><sup>−</sup> < O<sub>2</sub>", "O<sub>2</sub> < O<sub>2</sub><sup>+</sup> = O<sub>2</sub><sup>−</sup>"], "ans": 0, "formula": "Ngược với độ bền: O₂⁺ (N=2,5) ngắn nhất, O₂⁻ (N=1,5) dài nhất", "explain": "Chiều dài tăng dần: O₂⁺ < O₂ < O₂⁻.", "note": ""}, {"id": "c2_40", "ch": 2, "num": 40, "text": "Theo phương pháp MO, phân tử nào sau đây thuận từ:", "opts": ["C<sub>2</sub>", "N<sub>2</sub>", "O<sub>2</sub>", "F<sub>2</sub>"], "ans": 2, "formula": "O₂ có 2e độc thân ở π_x*¹ = π_y*¹ ⇒ thuận từ", "explain": "C₂, N₂, F₂ có tất cả electron ghép đôi nên nghịch từ.", "note": ""}, {"id": "c3_1", "ch": 3, "num": 1, "text": "Hệ kín là gì?", "opts": ["Là hệ không trao đổi chất nhưng có trao đổi năng lượng với môi trường bên ngoài", "Là hệ không trao đổi chất và năng lượng với môi trường bên ngoài", "Là hệ có trao đổi chất và năng lượng với môi trường bên ngoài", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "Hệ kín: cấm chất, mở năng lượng", "explain": "Ví dụ: nước nóng trong chai thủy tinh đậy kín nắp.", "note": ""}, {"id": "c3_2", "ch": 3, "num": 2, "text": "Cho phản ứng: aA + bB = cC + dD. Với a,b,c,d là các hệ số phản ứng. ΔH°<sub>T</sub>, ΔH°<sub>298</sub> và ΔC°<sub>p</sub> lần lượt là hiệu ứng nhiệt ở nhiệt độ T, 298 K và biến thiên nhiệt dung mol đẳng áp. Đâu là công thức đúng biểu thị định luật Kirchhoff?", "opts": ["ΔH°<sub>T</sub> = ΔH°<sub>298</sub> + ∫<sub>298</sub><sup>T</sup> ΔC°<sub>p</sub>dT", "ΔH°<sub>T</sub> = ΔH°<sub>298</sub> − ∫<sub>298</sub><sup>T</sup> ΔC°<sub>p</sub>dT", "ΔH°<sub>T</sub> = ΔH°<sub>298</sub> / ∫<sub>T</sub><sup>298</sup> ΔC°<sub>p</sub>dT", "ΔH°<sub>298</sub> = ΔH°<sub>T</sub> + ∫<sub>298</sub><sup>T</sup> ΔC°<sub>p</sub>dT"], "ans": 0, "formula": "ΔH°_T = ΔH°_298 + ∫(298→T) ΔC°_p dT", "explain": "Chú ý dấu cộng (+) và cận tích phân từ 298 đến T.", "note": ""}, {"id": "c3_3", "ch": 3, "num": 3, "text": "Hệ cô lập là gì?", "opts": ["Là hệ không trao đổi chất nhưng có trao đổi năng lượng với môi trường bên ngoài", "Là hệ không trao đổi chất và năng lượng với môi trường bên ngoài", "Là hệ có trao đổi chất và năng lượng với môi trường bên ngoài", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "Hệ cô lập: cấm cả chất lẫn năng lượng", "explain": "Ví dụ lý tưởng: bình giữ nhiệt (phích nước) kín hoàn toàn.", "note": ""}, {"id": "c3_4", "ch": 3, "num": 4, "text": "Quá trình đẳng nhiệt là gì?", "opts": ["Quá trình xảy ra ở nhiệt độ không đổi", "Quá trình xảy ra ở áp suất không đổi", "Quá trình xảy ra ở thể tích không đổi", "Quá trình xảy ra không có sự trao đổi nhiệt với môi trường"], "ans": 0, "formula": "Đẳng nhiệt ⇒ T = const", "explain": "Phân biệt với đoạn nhiệt (không trao đổi nhiệt, Q = 0).", "note": ""}, {"id": "c3_5", "ch": 3, "num": 5, "text": "Quá trình đẳng tích là gì?", "opts": ["Quá trình xảy ra ở nhiệt độ không đổi", "Quá trình xảy ra ở áp suất không đổi", "Quá trình xảy ra ở thể tích không đổi", "Quá trình xảy ra không có sự trao đổi nhiệt với môi trường"], "ans": 2, "formula": "Đẳng tích ⇒ V = const", "explain": "Thực hiện trong bình kín có thể tích không thay đổi.", "note": ""}, {"id": "c3_6", "ch": 3, "num": 6, "text": "Quá trình đẳng áp là gì?", "opts": ["Quá trình xảy ra ở nhiệt độ không đổi", "Quá trình xảy ra ở áp suất không đổi", "Quá trình xảy ra ở thể tích không đổi", "Quá trình xảy ra không có sự trao đổi nhiệt với môi trường"], "ans": 1, "formula": "Đẳng áp ⇒ P = const", "explain": "Hầu hết phản ứng trong cốc/ống nghiệm hở ngoài không khí là đẳng áp.", "note": ""}, {"id": "c3_7", "ch": 3, "num": 7, "text": "Quá trình đoạn nhiệt là gì?", "opts": ["Quá trình xảy ra ở nhiệt độ không đổi", "Quá trình xảy ra ở áp suất không đổi", "Quá trình xảy ra ở thể tích không đổi", "Quá trình xảy ra không có sự trao đổi nhiệt với môi trường"], "ans": 3, "formula": "Đoạn nhiệt ⇒ Q = 0", "explain": "Không có sự trao đổi nhiệt giữa hệ và môi trường.", "note": ""}, {"id": "c3_8", "ch": 3, "num": 8, "text": "Hiệu ứng nhiệt đẳng tích hay đẳng áp của phản ứng hóa học chỉ phụ thuộc vào?", "opts": ["trạng thái đầu và trạng thái cuối", "trạng thái đầu", "trạng thái cuối", "áp suất và nhiệt độ"], "ans": 0, "formula": "Định luật Hess: Q_p, Q_v là hàm trạng thái", "explain": "Chỉ phụ thuộc bản chất và trạng thái của chất đầu và sản phẩm cuối.", "note": ""}, {"id": "c3_9", "ch": 3, "num": 9, "text": "Hiệu ứng nhiệt đẳng tích hay đẳng áp của phản ứng hóa học không phụ thuộc vào?", "opts": ["đường đi hay cách thức tiến hành phản ứng", "trạng thái đầu", "trạng thái cuối", "áp suất và nhiệt độ"], "ans": 0, "formula": "Định luật Hess: không phụ thuộc đường đi / giai đoạn trung gian", "explain": "Dù phản ứng qua 1 bước hay nhiều bước thì tổng hiệu ứng nhiệt không đổi.", "note": ""}, {"id": "c3_10", "ch": 3, "num": 10, "text": "Phản ứng A + B = C + D là phản ứng tỏa nhiệt nếu", "opts": ["ΔH°<sub>298 pư</sub> > 0", "ΔH°<sub>298 pư</sub> < 0", "ΔG°<sub>298 pư</sub> > 0", "ΔG°<sub>298 pư</sub> < 0"], "ans": 1, "formula": "Tỏa nhiệt: ΔH < 0 | Thu nhiệt: ΔH > 0", "explain": "Hệ mất nhiệt ra môi trường nên enthalpy giảm (ΔH < 0).", "note": ""}, {"id": "c3_11", "ch": 3, "num": 11, "text": "Phản ứng A + B = C + D là phản ứng thu nhiệt nếu", "opts": ["ΔH°<sub>298 pư</sub> > 0", "ΔH°<sub>298 pư</sub> < 0", "ΔG°<sub>298 pư</sub> > 0", "ΔG°<sub>298 pư</sub> < 0"], "ans": 0, "formula": "Thu nhiệt: ΔH > 0", "explain": "Hệ nhận thêm nhiệt từ môi trường nên enthalpy tăng.", "note": ""}, {"id": "c3_12", "ch": 3, "num": 12, "text": "Cho phản ứng: 2H<sub>2</sub>O<sub>(h)</sub> = 2H<sub>2(k)</sub> + O<sub>2(k)</sub>. Biết ΔH°<sub>s,298</sub> (kJ/mol): H<sub>2</sub>O<sub>(h)</sub> = −241,83; H<sub>2</sub> = 0; O<sub>2</sub> = 0. Tính hiệu ứng nhiệt của phản ứng?", "opts": ["−261,83 kJ", "−141,83 kJ", "−241,83 kJ", "483,66 kJ"], "ans": 3, "formula": "ΔH°_pư = ΣΔH°_s(sp) − ΣΔH°_s(cđ)", "explain": "ΔH° = (2×0 + 0) − 2×(−241,83) = +483,66 kJ.", "note": ""}, {"id": "c3_13", "ch": 3, "num": 13, "text": "Cho phản ứng: 2H<sub>2</sub>O<sub>(h)</sub> = 2H<sub>2(k)</sub> + O<sub>2(k)</sub>. Biết C°<sub>p</sub> (J/mol.K): H<sub>2</sub>O = 33,58; H<sub>2</sub> = 28,84; O<sub>2</sub> = 29,36. Tính ΔC<sub>p</sub> của phản ứng?", "opts": ["29,88 J/K", "33,58 J/K", "29,36 J/K", "19,88 J/K"], "ans": 3, "formula": "ΔC_p = ΣC_p(sp) − ΣC_p(cđ)", "explain": "ΔC_p = 2×28,84 + 29,36 − 2×33,58 = 87,04 − 67,16 = 19,88 J/K.", "note": ""}, {"id": "c3_14", "ch": 3, "num": 14, "text": "Sinh nhiệt của CH<sub>4</sub> là nhiệt của phản ứng", "opts": ["C<sub>gr</sub> + 2H<sub>2(k)</sub> = CH<sub>4(k)</sub>", "CH<sub>4(k)</sub> + 2O<sub>2(k)</sub> = CO<sub>2(k)</sub> + 2H<sub>2</sub>O<sub>(l)</sub>", "C<sub>gr</sub> + O<sub>2(k)</sub> = CO<sub>2(k)</sub>", "C<sub>gr</sub> + 3H<sub>2(k)</sub> = C<sub>2</sub>H<sub>6(k)</sub>"], "ans": 0, "formula": "Sinh nhiệt: tạo 1 mol hợp chất từ các đơn chất bền", "explain": "Các đơn chất bền của C, H là C_gr (graphit) và H₂(k).", "note": ""}, {"id": "c3_15", "ch": 3, "num": 15, "text": "Thiêu nhiệt của CH<sub>4</sub> là nhiệt của phản ứng", "opts": ["C<sub>gr</sub> + 2H<sub>2(k)</sub> = CH<sub>4(k)</sub>", "CH<sub>4(k)</sub> + 2O<sub>2(k)</sub> = CO<sub>2(k)</sub> + 2H<sub>2</sub>O<sub>(k)</sub>", "C<sub>gr</sub> + O<sub>2(k)</sub> = CO<sub>2(k)</sub>", "C<sub>gr</sub> + 3H<sub>2(k)</sub> = C<sub>2</sub>H<sub>6(k)</sub>"], "ans": 1, "formula": "Thiêu nhiệt: đốt cháy hoàn toàn 1 mol chất bằng O₂", "explain": "Đốt cháy 1 mol CH₄ thu được CO₂ và H₂O → Chọn B.", "note": ""}, {"id": "c3_16", "ch": 3, "num": 16, "text": "Thiêu nhiệt của CH<sub>3</sub>COCH<sub>3</sub> là nhiệt của phản ứng", "opts": ["C<sub>gr</sub> + 2H<sub>2(k)</sub> = CH<sub>4(k)</sub>", "CH<sub>3</sub>COCH<sub>3(l)</sub> + 4O<sub>2(k)</sub> = 3CO<sub>2(k)</sub> + 3H<sub>2</sub>O<sub>(k)</sub>", "C<sub>gr</sub> + O<sub>2(k)</sub> = CO<sub>2(k)</sub>", "CH<sub>4(k)</sub> + 2O<sub>2(k)</sub> = CO<sub>2(k)</sub> + 2H<sub>2</sub>O<sub>(l)</sub>"], "ans": 1, "formula": "Thiêu nhiệt: đốt cháy hoàn toàn 1 mol CH₃COCH₃", "explain": "Phương trình đúng là B (cân bằng đúng C, H, O).", "note": ""}, {"id": "c3_17", "ch": 3, "num": 17, "text": "Cho phản ứng sau: N<sub>2(k)</sub> + 3H<sub>2(k)</sub> = 2NH<sub>3(k)</sub>. Biết ΔH°<sub>s,298K</sub> (kJ/mol): N<sub>2</sub> = 0; H<sub>2</sub> = 0; NH<sub>3(k)</sub> = −45,98. Tính ΔH°<sub>298K</sub> của phản ứng", "opts": ["−91,96 (kJ)", "91,96 (kJ)", "−45,98 (kJ)", "45,98 (kJ)"], "ans": 0, "formula": "ΔH° = 2·ΔH°_s(NH₃) − 0", "explain": "ΔH° = 2 × (−45,98) = −91,96 kJ.", "note": ""}, {"id": "c3_18", "ch": 3, "num": 18, "text": "Cho phản ứng sau: NH<sub>3(k)</sub> = ½N<sub>2(k)</sub> + 3/2H<sub>2(k)</sub>. Biết ΔH°<sub>s,298K</sub> (kJ/mol): N<sub>2</sub> = 0; H<sub>2</sub> = 0; NH<sub>3(k)</sub> = −45,98. Tính ΔH°<sub>298K</sub> của phản ứng", "opts": ["−91,96 (kJ)", "91,96 (kJ)", "−45,98 (kJ)", "45,98 (kJ)"], "ans": 3, "formula": "ΔH° = Σsp − Σcđ = 0 − ΔH°_s(NH₃)", "explain": "ΔH° = 0 − (−45,98) = +45,98 kJ.", "note": ""}, {"id": "c3_19", "ch": 3, "num": 19, "text": "Hiệu ứng nhiệt đẳng áp được ký hiệu là", "opts": ["ΔH", "ΔG", "ΔS", "ΔU"], "ans": 0, "formula": "Q_p = ΔH (đẳng áp) | Q_v = ΔU (đẳng tích)", "explain": "ΔH là biến thiên enthalpy, bằng hiệu ứng nhiệt ở áp suất không đổi.", "note": ""}, {"id": "c3_20", "ch": 3, "num": 20, "text": "Phát biểu nào sau đây đúng", "opts": ["ΔH là hiệu ứng nhiệt đẳng áp", "C<sub>p</sub> là nhiệt dung mol đẳng tích", "ΔH là hiệu ứng nhiệt đẳng tích", "ΔH là hàm entropi"], "ans": 0, "formula": "ΔH = Q_p (đẳng áp); C_p = nhiệt dung mol đẳng áp", "explain": "B sai (C_p là đẳng áp); C sai (đẳng tích là ΔU); D sai (entropi là S).", "note": ""}, {"id": "c3_21", "ch": 3, "num": 21, "text": "Phát biểu nào sau đây đúng", "opts": ["ΔH là hàm entropi", "C<sub>p</sub> là nhiệt dung mol đẳng áp", "ΔS là hàm entanpi", "ΔH hiệu ứng nhiệt đẳng tích"], "ans": 1, "formula": "C_p: nhiệt dung mol đẳng áp", "explain": "A, C bị tráo tên S và H; D sai vì ΔH là đẳng áp.", "note": ""}, {"id": "c3_22", "ch": 3, "num": 22, "text": "Cho phản ứng: aA + bB = cC + dD. Đâu là công thức đúng (tính theo sinh nhiệt ΔH°<sub>s,298</sub>)?", "opts": ["ΔH°<sub>298 pư</sub> = (cΔH°<sub>s,298,C</sub> + dΔH°<sub>s,298,D</sub>) − (aΔH°<sub>s,298,A</sub> + bΔH°<sub>s,298,B</sub>)", "ΔH°<sub>298 pư</sub> = (aΔH°<sub>s,298,A</sub> + bΔH°<sub>s,298,B</sub>) − (cΔH°<sub>s,298,C</sub> + dΔH°<sub>s,298,D</sub>)", "ΔH°<sub>298 pư</sub> = aΔH°<sub>s,298,A</sub> + bΔH°<sub>s,298,B</sub> − cΔH°<sub>s,298,C</sub> + dΔH°<sub>s,298,D</sub>", "ΔH°<sub>298 pư</sub> = aΔH°<sub>s,298,A</sub> + bΔH°<sub>s,298,B</sub> + cΔH°<sub>s,298,C</sub> − dΔH°<sub>s,298,D</sub>"], "ans": 0, "formula": "Sinh nhiệt: Sau (sản phẩm) − Trước (chất đầu)", "explain": "Luôn nhớ: Sinh nhiệt → Sản phẩm trừ Chất đầu.", "note": ""}, {"id": "c3_23", "ch": 3, "num": 23, "text": "Cho phương trình Kirchhoff: ΔH°<sub>T</sub> = ΔH°<sub>298</sub> + ∫<sub>298</sub><sup>T</sup> ΔC°<sub>p</sub>dT. ΔC°<sub>p</sub> trong công thức trên là gì?", "opts": ["Hiệu ứng nhiệt của phản ứng", "Entropi của phản ứng", "Biến thiên nhiệt dung mol đẳng áp của phản ứng", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "ΔC°_p = biến thiên nhiệt dung mol đẳng áp", "explain": "Tính bằng ΣC°_p(sp) − ΣC°_p(cđ).", "note": ""}, {"id": "c3_24", "ch": 3, "num": 24, "text": "Quá trình biến đổi một hệ trong điều kiện áp suất không đổi gọi là gì?", "opts": ["Quá trình đẳng áp", "Quá trình đẳng tích", "Quá trình đẳng nhiệt", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "P = const ⇒ Quá trình đẳng áp", "explain": "Đẳng = bằng nhau / không đổi.", "note": ""}, {"id": "c3_25", "ch": 3, "num": 25, "text": "Quá trình biến đổi một hệ trong điều kiện thể tích không đổi gọi là gì?", "opts": ["Quá trình đẳng áp", "Quá trình đẳng tích", "Quá trình đẳng nhiệt", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "V = const ⇒ Quá trình đẳng tích", "explain": "Đẳng tích nghĩa là thể tích giữ nguyên.", "note": ""}, {"id": "c3_26", "ch": 3, "num": 26, "text": "Quá trình biến đổi một hệ trong điều kiện nhiệt độ không đổi gọi là gì?", "opts": ["Quá trình đẳng áp", "Quá trình đẳng tích", "Quá trình đẳng nhiệt", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "T = const ⇒ Quá trình đẳng nhiệt", "explain": "Đẳng nhiệt nghĩa là nhiệt độ giữ nguyên.", "note": ""}, {"id": "c3_27", "ch": 3, "num": 27, "text": "Cho phương trình: 2Al<sub>(r)</sub> + 3O<sub>2(k)</sub> = Al<sub>2</sub>O<sub>3(r)</sub>. Biết ΔH°<sub>s,298</sub> (kJ.mol<sup>−1</sup>): Al = 0; O<sub>2</sub> = 0; Al<sub>2</sub>O<sub>3</sub> = −1669,79. Tính hiệu ứng nhiệt của phản ứng trên?", "opts": ["−166,79 (kJ)", "0 (kJ)", "−1669,79 (kJ)", "−166979 (kJ)"], "ans": 2, "formula": "ΔH° = ΔH°_s(Al₂O₃) − 0", "explain": "ΔH° = −1669,79 − (2×0 + 3×0) = −1669,79 kJ.", "note": ""}, {"id": "c3_28", "ch": 3, "num": 28, "text": "Cho phương trình: CO<sub>(k)</sub> + ½O<sub>2(k)</sub> = CO<sub>2(k)</sub>. Biết ΔH°<sub>s,298</sub> (kJ.mol<sup>−1</sup>): CO = −110,52; O<sub>2</sub> = 0; CO<sub>2</sub> = −393,51. Kết luận nào sau đây là đúng?", "opts": ["Phản ứng thu nhiệt", "Phản ứng tỏa nhiệt", "Phản ứng không xảy ra", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "ΔH° = −393,51 − (−110,52) = −282,99 < 0", "explain": "Vì ΔH° < 0 nên đây là phản ứng tỏa nhiệt.", "note": ""}, {"id": "c3_29", "ch": 3, "num": 29, "text": "Cho phương trình: CO<sub>(k)</sub> + ½O<sub>2(k)</sub> = CO<sub>2(k)</sub>. Biết C°<sub>p,298</sub> (J.mol<sup>−1</sup>K<sup>−1</sup>): CO = 29,14; O<sub>2</sub> = 29,36; CO<sub>2</sub> = 37,13. Tính ΔC°<sub>p,298</sub> phản ứng?", "opts": ["−6,69 (J/K)", "−669 (J/K)", "−6,69 (kJ/K)", "6,69 (J)"], "ans": 0, "formula": "ΔC°_p = 37,13 − (29,14 + 0,5×29,36)", "explain": "ΔC°_p = 37,13 − 43,82 = −6,69 J/K (chú ý đơn vị J/K).", "note": ""}, {"id": "c3_30", "ch": 3, "num": 30, "text": "Phản ứng A + B = C + D có hiệu ứng nhiệt ΔH°<sub>298 pư</sub> > 0. Kết luận nào sau đây là đúng?", "opts": ["Phản ứng tỏa nhiệt", "Phản ứng thu nhiệt", "Phản ứng trên tự xảy ra", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "ΔH° > 0 ⇒ Thu nhiệt", "explain": "Không thể kết luận tự xảy ra hay không vì cần xét ΔG°.", "note": ""}, {"id": "c3_31", "ch": 3, "num": 31, "text": "Cho phản ứng: 2H<sub>2</sub>S<sub>(k)</sub> + O<sub>2(k)</sub> = 2H<sub>2</sub>O<sub>(k)</sub> + 2S<sub>(tt)</sub>. Biết ΔH°<sub>s,298</sub> (kJ/mol): H<sub>2</sub>S = 20,15; O<sub>2</sub> = 0; H<sub>2</sub>O = −241,83; S = 0. Hiệu ứng nhiệt của phản ứng (ΔH°<sub>298 pư</sub>) có giá trị bằng bao nhiêu?", "opts": ["−5,2396 kJ", "−523,96 kJ", "−52,396 kJ", "−52396 kJ"], "ans": 1, "formula": "ΔH° = 2×(−241,83) − 2×20,15", "explain": "ΔH° = −483,66 − 40,30 = −523,96 kJ.", "note": ""}, {"id": "c3_32", "ch": 3, "num": 32, "text": "Cho phản ứng 2NO<sub>2(k)</sub> = N<sub>2</sub>O<sub>4(k)</sub>. Biết ΔH°<sub>s,298</sub> (kJ/mol): NO<sub>2</sub> = 33,89; N<sub>2</sub>O<sub>4</sub> = 9,37. Kết luận nào sau đây là đúng?", "opts": ["Phản ứng tỏa nhiệt", "Phản ứng thu nhiệt", "Phản ứng trên tự xảy ra", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "ΔH° = 9,37 − 2×33,89 = −58,41 kJ < 0", "explain": "Vì ΔH° < 0 nên đây là phản ứng tỏa nhiệt.", "note": ""}, {"id": "c3_33", "ch": 3, "num": 33, "text": "Cho phản ứng: aA + bB = cC + dD. Đâu là công thức đúng (tính theo thiêu nhiệt ΔH°<sub>c,298</sub>)?", "opts": ["ΔH°<sub>298 pư</sub> = (cΔH°<sub>c,298,C</sub> + dΔH°<sub>c,298,D</sub>) − (aΔH°<sub>c,298,A</sub> + bΔH°<sub>c,298,B</sub>)", "ΔH°<sub>298 pư</sub> = (aΔH°<sub>c,298,A</sub> + bΔH°<sub>c,298,B</sub>) − (cΔH°<sub>c,298,C</sub> + dΔH°<sub>c,298,D</sub>)", "ΔH°<sub>298 pư</sub> = aΔH°<sub>c,298,A</sub> + bΔH°<sub>c,298,B</sub> − cΔH°<sub>c,298,C</sub> + dΔH°<sub>c,298,D</sub>", "ΔH°<sub>298 pư</sub> = aΔH°<sub>c,298,A</sub> + bΔH°<sub>c,298,B</sub> + cΔH°<sub>c,298,C</sub> − dΔH°<sub>c,298,D</sub>"], "ans": 1, "formula": "Thiêu nhiệt (ΔH°_c): Trước (chất đầu) − Sau (sản phẩm)", "explain": "Ngược với sinh nhiệt! Ghi nhớ mẹo: Sinh thì Sau−Trước, Thiêu thì Trước−Sau.", "note": ""}, {"id": "c4_1", "ch": 4, "num": 1, "text": "“Entropi (S) là hàm trạng thái đặc trưng cho:", "opts": ["áp suất", "mức độ hỗn loạn phân tử hệ đang xét", "nhiệt độ", "năng lượng"], "ans": 1, "formula": "Entropi (S) = thước đo mức độ hỗn loạn", "explain": "Hệ càng mất trật tự thì S càng lớn.", "note": ""}, {"id": "c4_2", "ch": 4, "num": 2, "text": "Với cùng một chất thì giá trị entropi (S) của nó ở trạng thái nào là lớn nhất?", "opts": ["Khí", "Rắn", "Lỏng", "Cả ba đáp án đều đúng"], "ans": 0, "formula": "S(khí) > S(lỏng) > S(rắn)", "explain": "Phân tử khí chuyển động tự do, hỗn loạn nhất.", "note": ""}, {"id": "c4_3", "ch": 4, "num": 3, "text": "Cho phản ứng: aA + bB = cC + dD. Đâu là công thức đúng?", "opts": ["ΔS°<sub>298 pư</sub> = (cS°<sub>298C</sub> + dS°<sub>298D</sub>) − (aS°<sub>298A</sub> + bS°<sub>298B</sub>)", "ΔS°<sub>298 pư</sub> = (aS°<sub>298A</sub> + bS°<sub>298B</sub>) − (cS°<sub>298C</sub> + dS°<sub>298D</sub>)", "ΔS°<sub>298 pư</sub> = aS°<sub>298A</sub> + bS°<sub>298B</sub> − cS°<sub>298C</sub> + dS°<sub>298D</sub>", "ΔS°<sub>298 pư</sub> = aS°<sub>298A</sub> + bS°<sub>298B</sub> − cS°<sub>298C</sub> + dS°<sub>298D</sub>"], "ans": 0, "formula": "ΔS°_pư = Σc·S°(sp) − Σa·S°(cđ)", "explain": "Giống sinh nhiệt: lấy sản phẩm trừ chất đầu.", "note": ""}, {"id": "c4_4", "ch": 4, "num": 4, "text": "Trong công thức G = H − T.S. Cho biết S là gì?", "opts": ["Nhiệt dung riêng", "Nhiệt dung mol đẳng áp", "Entropi", "Áp suất"], "ans": 2, "formula": "G = H − T·S (S: entropi, G: thế đẳng nhiệt đẳng áp)", "explain": "T tính theo độ Kelvin (K).", "note": ""}, {"id": "c4_5", "ch": 4, "num": 5, "text": "Cho phản ứng: aA + bB = cC + dD. Cho biết ΔG°<sub>298, pư</sub> = −1250 kJ. Hỏi ở 298°C phản ứng diễn ra theo chiều nào?", "opts": ["Chiều nghịch", "Chiều thuận", "Cân bằng", "Cả 3 đáp án đều sai"], "ans": 1, "formula": "ΔG < 0 ⇒ Chiều thuận (tự xảy ra)", "explain": "ΔG = −1250 kJ < 0 nên phản ứng tự xảy ra theo chiều thuận.", "note": ""}, {"id": "c4_6", "ch": 4, "num": 6, "text": "Cho phản ứng hóa học tổng quát aA + bB = cC + dD là phản ứng tỏa nhiệt, xảy ra theo chiều nghịch. Kết luận nào sau đây là đúng?", "opts": ["ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> > 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> > 0"], "ans": 3, "formula": "Tỏa nhiệt (ΔH < 0) + Chiều nghịch (ΔG > 0)", "explain": "Ghép trực tiếp 2 dấu điều kiện → Chọn D.", "note": ""}, {"id": "c4_7", "ch": 4, "num": 7, "text": "Cho phản ứng hóa học tổng quát aA + bB = cC + dD có ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> < 0. Kết luận nào sau đây đúng?", "opts": ["Phản ứng xảy ra theo chiều thuận và thu nhiệt", "Phản ứng xảy ra theo chiều nghịch và tỏa nhiệt", "Phản ứng xảy ra theo chiều nghịch và thu nhiệt", "Phản ứng xảy ra theo chiều thuận và tỏa nhiệt"], "ans": 0, "formula": "ΔH > 0 (thu nhiệt) + ΔG < 0 (chiều thuận)", "explain": "Đọc dấu từng đại lượng rồi ghép lại → Chọn A.", "note": ""}, {"id": "c4_8", "ch": 4, "num": 8, "text": "Cho phản ứng hóa học tổng quát aA + bB = cC + dD có ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> > 0. Kết luận nào sau đây đúng", "opts": ["Phản ứng xảy ra theo chiều thuận và thu nhiệt", "Phản ứng xảy ra theo chiều nghịch và tỏa nhiệt", "Phản ứng xảy ra theo chiều nghịch và thu nhiệt", "Phản ứng xảy ra theo chiều thuận và tỏa nhiệt"], "ans": 2, "formula": "ΔH > 0 (thu nhiệt) + ΔG > 0 (chiều nghịch)", "explain": "Chọn C.", "note": ""}, {"id": "c4_9", "ch": 4, "num": 9, "text": "Cho phản ứng hóa học tổng quát aA + bB = cC + dD là phản ứng tỏa nhiệt, tự xảy ra khi nào", "opts": ["ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> > 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> > 0"], "ans": 0, "formula": "Tỏa nhiệt (ΔH < 0) + Tự xảy ra (ΔG < 0)", "explain": "Chọn A.", "note": ""}, {"id": "c4_10", "ch": 4, "num": 10, "text": "Cho biết mối quan hệ các đại lượng nhiệt động ΔS, T, ΔG, ΔH là:", "opts": ["ΔG = T.ΔS − ΔH", "ΔG = T.ΔH − ΔS", "ΔG = ΔH − T.ΔS", "ΔG = ΔS − ΔH.T"], "ans": 2, "formula": "ΔG = ΔH − T·ΔS", "explain": "Trong file PDF gốc, đáp án cuối bị đánh nhầm chữ C thứ hai (ở đây hiển thị là D để dễ chọn).", "note": "Đề gốc in lặp 2 ký tự C."}, {"id": "c4_11", "ch": 4, "num": 11, "text": "Các quá trình biến đổi của vật chất như nóng chảy, bay hơi, thăng hoa gọi chung là:", "opts": ["Quá trình thuận nghịch", "Quá trình chuyển pha", "Quá trình đoạn nhiệt", "Cả ba đáp án đều đúng"], "ans": 1, "formula": "Chuyển giữa các thể rắn ⇄ lỏng ⇄ khí = chuyển pha", "explain": "Chọn B.", "note": ""}, {"id": "c4_12", "ch": 4, "num": 12, "text": "Quá trình đun nước đến sôi có xảy ra sự chuyển pha không?", "opts": ["Có", "Không", "Chưa thể kết luận", "Cả 3 đáp án đều sai"], "ans": 0, "formula": "Nước lỏng → hơi nước (chuyển pha)", "explain": "Chọn A.", "note": ""}, {"id": "c4_13", "ch": 4, "num": 13, "text": "Cho phản ứng: S<sub>(r)</sub> + O<sub>2(k)</sub> = SO<sub>2(k)</sub>. Giả sử ở 298K giá trị entropi của từng chất là S°<sub>298,S(r)</sub>, S°<sub>298,O2(k)</sub>, S°<sub>298,SO2(k)</sub>. Đâu là công thức đúng?", "opts": ["ΔS°<sub>298 pư</sub> = S°<sub>298,SO2(k)</sub> − (S°<sub>298,S(r)</sub> + S°<sub>298,O2(k)</sub>)", "ΔS°<sub>298 pư</sub> = S°<sub>298,SO2(k)</sub> − (S°<sub>298,S(r)</sub> − S°<sub>298,O2(k)</sub>)", "ΔS°<sub>298 pư</sub> = S°<sub>298,SO2(k)</sub> + (S°<sub>298,S(r)</sub> − S°<sub>298,O2(k)</sub>)", "ΔS°<sub>298 pư</sub> = (S°<sub>298,S(r)</sub> + S°<sub>298,O2(k)</sub>) − S°<sub>298,SO2(k)</sub>"], "ans": 0, "formula": "ΔS° = S°(sản phẩm) − ΣS°(chất đầu)", "explain": "Chú ý dấu ngoặc: − (S°_S + S°_O₂).", "note": ""}, {"id": "c4_14", "ch": 4, "num": 14, "text": "Cho phản ứng hóa học tổng quát aA + bB = cC + dD là phản ứng thu nhiệt, tự xảy ra khi nào?", "opts": ["ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> > 0", "ΔH°<sub>pư</sub> > 0, ΔG°<sub>pư</sub> < 0", "ΔH°<sub>pư</sub> < 0, ΔG°<sub>pư</sub> > 0"], "ans": 2, "formula": "Thu nhiệt (ΔH > 0) + Tự xảy ra (ΔG < 0)", "explain": "Chọn C.", "note": ""}, {"id": "c4_15", "ch": 4, "num": 15, "text": "Cho phản ứng: CO<sub>2(k)</sub> + 2NH<sub>3(k)</sub> = NH<sub>4</sub>COONH<sub>2</sub>. Biết ΔG°<sub>s,298</sub> (kJ/mol): CO<sub>2</sub> = −394,4; NH<sub>3</sub> = −16,64; NH<sub>4</sub>COONH<sub>2</sub> = −458. Tính ΔG° của phản ứng ở điều kiện chuẩn", "opts": ["46,96 (KJ)", "−46,96 (KJ)", "30,32 (KJ)", "−30,32 (KJ)"], "ans": 3, "formula": "ΔG° = ΣΔG°_s(sp) − ΣΔG°_s(cđ)", "explain": "ΔG° = −458 − [−394,4 + 2×(−16,64)] = −458 − (−427,68) = −30,32 kJ.", "note": ""}, {"id": "c4_16", "ch": 4, "num": 16, "text": "Cho phản ứng: CH<sub>4(k)</sub> + H<sub>2</sub>O<sub>(k)</sub> = CO<sub>(k)</sub> + 3H<sub>2(k)</sub>. Biết S°<sub>298</sub> (J.K<sup>−1</sup>.mol<sup>−1</sup>): CH<sub>4</sub> = 186,2; H<sub>2</sub>O = 188,7; CO = 197,9; H<sub>2</sub> = 130,6. Tính ΔS°<sub>298</sub> của phản ứng hóa học trên", "opts": ["214,8 (kJ)", "256,8 (kJ)", "264,5 (kJ)", "424,6 (kJ)"], "ans": 0, "formula": "ΔS° = 197,9 + 3×130,6 − (186,2 + 188,7)", "explain": "ΔS° = 589,7 − 374,9 = 214,8 J/K (đề gốc in nhầm đơn vị kJ).", "note": "Đề gốc in nhầm đơn vị (kJ) thay vì (J/K)."}, {"id": "c4_17", "ch": 4, "num": 17, "text": "Cho phản ứng sau: 2H<sub>2</sub>S<sub>(k)</sub> + 3O<sub>2(k)</sub> ⇄ 2H<sub>2</sub>O<sub>(k)</sub> + 2SO<sub>2(l)</sub>. Biết S°<sub>298K</sub> (J/mol.K): H<sub>2</sub>S = 203,6; O<sub>2</sub> = 205,1; H<sub>2</sub>O<sub>(k)</sub> = 145,7; SO<sub>2(l)</sub> = 284,1. Tính ΔS° của phản ứng ở điều kiện chuẩn", "opts": ["184,5 (J/K)", "−162,9 (J/K)", "205,6 (J/K)", "−156,8 (J/K)"], "ans": 1, "formula": "ΔS° = 2×145,7 + 2×284,1 − (2×203,6 + 3×205,1)", "explain": "ΔS° = 859,6 − 1022,5 = −162,9 J/K.", "note": ""}, {"id": "c4_18", "ch": 4, "num": 18, "text": "Cho phản ứng: C<sub>2</sub>H<sub>4(k)</sub> + H<sub>2</sub>O<sub>(h)</sub> ⇔ C<sub>2</sub>H<sub>5</sub>OH<sub>(h)</sub>. Biết ΔG°<sub>s,298K</sub> (kJ/mol): C<sub>2</sub>H<sub>4</sub> = 68,12; H<sub>2</sub>O = −228,59; C<sub>2</sub>H<sub>5</sub>OH = −168,6. Tính ΔG° của phản ứng ở điều kiện chuẩn", "opts": ["9,13 (KJ)", "−8,13 (KJ)", "8,82 (KJ)", "−9,13 (KJ)"], "ans": 1, "formula": "ΔG° = −168,6 − (68,12 − 228,59)", "explain": "ΔG° = −168,6 − (−160,47) = −8,13 kJ.", "note": ""}, {"id": "c4_19", "ch": 4, "num": 19, "text": "Cho phản ứng: CaO<sub>(r)</sub> + CO<sub>2(k)</sub> = CaCO<sub>3</sub>. Biết S°<sub>298K</sub> (J/mol.K): CaO = 39,7; CO<sub>2</sub> = 213,77; CaCO<sub>3</sub> = 88,7. Tính ΔS°<sub>298K</sub> của phản ứng.", "opts": ["−164,77 (J/K)", "−194,65 (J/K)", "164,56 (J/K)", "−325,6 (J/K)"], "ans": 0, "formula": "ΔS° = 88,7 − (39,7 + 213,77)", "explain": "ΔS° = 88,7 − 253,47 = −164,77 J/K.", "note": ""}, {"id": "c4_20", "ch": 4, "num": 20, "text": "Cho phản ứng sau: N<sub>2(k)</sub> + 3H<sub>2(k)</sub> ⇄ 2NH<sub>3(k)</sub>. Biết ΔH°<sub>s,298K</sub> (kJ/mol): N<sub>2</sub> = 0; H<sub>2</sub> = 0; NH<sub>3</sub> = −45,98. Tính ΔH°<sub>298K</sub> của phản ứng", "opts": ["−45,98 (kJ)", "45,98 (kJ)", "−91,96 (kJ)", "91,96 (kJ)"], "ans": 2, "formula": "ΔH° = 2×(−45,98) = −91,96 kJ", "explain": "Chú ý nhân hệ số 2 của NH₃.", "note": ""}, {"id": "c4_21", "ch": 4, "num": 21, "text": "Cho phản ứng: 2NO<sub>2</sub> ⇄ N<sub>2</sub>O<sub>4</sub>. Biết S°<sub>298</sub> (J/mol.K): NO<sub>2</sub> = 240,45; N<sub>2</sub>O<sub>4</sub> = 304,30. Tính ΔS°<sub>298K</sub> của phản ứng", "opts": ["−276,6 (J/K)", "−176,6 (J/K)", "−196,6 (J/K)", "−256,6 (J/K)"], "ans": 1, "formula": "ΔS° = 304,30 − 2×240,45", "explain": "ΔS° = 304,30 − 480,90 = −176,6 J/K.", "note": ""}, {"id": "c4_22", "ch": 4, "num": 22, "text": "Cho phản ứng: C<sub>2</sub>H<sub>4(k)</sub> + H<sub>2</sub>O<sub>(h)</sub> ⇔ C<sub>2</sub>H<sub>5</sub>OH<sub>(h)</sub>. Biết S°<sub>298K</sub> (J/mol.K): C<sub>2</sub>H<sub>4</sub> = 219,45; H<sub>2</sub>O = 188,72; C<sub>2</sub>H<sub>5</sub>OH = 282,0. Tính ΔS°<sub>298K</sub> của phản ứng", "opts": ["−276,6 (J/K)", "−126,17 (J/K)", "−196,6 (J/K)", "−256,6 (J/K)"], "ans": 1, "formula": "ΔS° = 282,0 − (219,45 + 188,72)", "explain": "ΔS° = 282,0 − 408,17 = −126,17 J/K.", "note": ""}, {"id": "c4_23", "ch": 4, "num": 23, "text": "Cho phản ứng: Fe<sub>2</sub>O<sub>3(r)</sub> + 3CO<sub>(k)</sub> = 2Fe<sub>(r)</sub> + 3CO<sub>2(k)</sub>. Biết S°<sub>298K</sub> (J/mol.K): Fe<sub>2</sub>O<sub>3</sub> = 87,84; CO = 197,5; Fe = 27,15; CO<sub>2</sub> = 213,77. Tính ΔS°<sub>298K</sub> của phản ứng", "opts": ["15,27 (J/K)", "−15,27 (J/K)", "−85,84 (J/K)", "56,6 (J/K)"], "ans": 0, "formula": "ΔS° = 2×27,15 + 3×213,77 − (87,84 + 3×197,5)", "explain": "ΔS° = 695,61 − 680,34 = +15,27 J/K.", "note": ""}, {"id": "c4_24", "ch": 4, "num": 24, "text": "Cho phản ứng: Fe<sub>2</sub>O<sub>3(r)</sub> + 3CO<sub>(k)</sub> = 2Fe<sub>(r)</sub> + 3CO<sub>2(k)</sub>. Giả sử phản ứng có ΔG°<sub>pư</sub> < 0. Kết luận nào sau đây sai", "opts": ["CO có khử được Fe<sub>2</sub>O<sub>3</sub>", "Phản ứng trên tự xảy ra", "Phản ứng trên xảy ra theo chiều thuận", "CO không khử được Fe<sub>2</sub>O<sub>3</sub>"], "ans": 3, "formula": "ΔG° < 0 ⇒ Phản ứng tự xảy ra (CO khử được Fe₂O₃)", "explain": "Đề hỏi câu SAI → D sai.", "note": ""}, {"id": "c4_25", "ch": 4, "num": 25, "text": "Cho phản ứng sau: 2H<sub>2</sub>S<sub>(k)</sub> + 3O<sub>2(k)</sub> ⇄ 2H<sub>2</sub>O<sub>(k)</sub> + 2SO<sub>2(l)</sub>. Biết ΔG°<sub>298 pư</sub> < 0. Kết luận nào sau đây đúng", "opts": ["Phản ứng xảy ra theo chiều thuận", "Phản ứng xảy ra theo chiều nghịch", "Phản ứng không tự xảy ra", "Phản ứng đạt trạng thái cân bằng"], "ans": 0, "formula": "ΔG° < 0 ⇒ Chiều thuận", "explain": "Chọn A.", "note": ""}, {"id": "c4_26", "ch": 4, "num": 26, "text": "Al có thể khử được Fe<sub>2</sub>O<sub>3</sub> theo phản ứng sau, khi thỏa mãn điều kiện nhiệt động nào? 2Al + Fe<sub>2</sub>O<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub> + 2Fe", "opts": ["ΔG°<sub>298 pư</sub> < 0", "ΔG°<sub>298 pư</sub> < 0", "ΔG°<sub>298 pư</sub> = 0", "ΔH°<sub>298 pư</sub> < 0"], "ans": 0, "formula": "Điều kiện tự xảy ra: ΔG°_298 < 0", "explain": "Trong PDF gốc, cả A và B đều in trùng ΔG°₂₉₈ < 0.", "note": "Đề gốc in trùng phương án A và B."}, {"id": "c4_27", "ch": 4, "num": 27, "text": "Cho phản ứng xảy ra như sau: 2H<sub>2</sub>S<sub>(k)</sub> + O<sub>2(k)</sub> = 2H<sub>2</sub>O<sub>(k)</sub> + 2S<sub>(r)</sub>. Biết S° (J/mol.K): H<sub>2</sub>S = 205,45; O<sub>2</sub> = 204,86; H<sub>2</sub>O = 188,64; S = 31,85. Tính ΔS°<sub>298 pư</sub>?", "opts": ["152,27 (J/K)", "−174,78 (J/K)", "−185,84 (J/K)", "156,6 (J/K)"], "ans": 1, "formula": "ΔS° = 2×188,64 + 2×31,85 − (2×205,45 + 204,86)", "explain": "ΔS° = 440,98 − 615,76 = −174,78 J/K.", "note": ""}, {"id": "c4_28", "ch": 4, "num": 28, "text": "Giả sử phản ứng sau có ΔS°<sub>298 pư</sub> = −87,39 (J/K), cho ΔH°<sub>298 pư</sub> = −261,75 (kJ): H<sub>2</sub>S<sub>(k)</sub> + 3/2O<sub>2(k)</sub> = H<sub>2</sub>O<sub>(k)</sub> + S<sub>(r)</sub>. Kết luận nào sau đây đúng", "opts": ["Hỗn hợp H<sub>2</sub>S và O<sub>2</sub> bền ở đkc", "Hỗn hợp H<sub>2</sub>S và O<sub>2</sub> không bền ở đkc", "Phản ứng không tự xảy ra ở đkc", "Phản ứng trên xảy ra theo chiều nghịch ở đkc"], "ans": 1, "formula": "ΔG° = ΔH° − T·ΔS° (đổi ΔS° sang kJ/K)", "explain": "ΔG° = −261,75 − 298×(−0,08739) = −235,71 kJ < 0 ⇒ phản ứng tự xảy ra nên hỗn hợp H₂S + O₂ KHÔNG bền ở đkc.", "note": ""}, {"id": "c4_29", "ch": 4, "num": 29, "text": "Cho phản ứng: aA + bB = cC + dD. Đâu là công thức đúng?", "opts": ["ΔG°<sub>298 pư</sub> = (cG°<sub>s,298,C</sub> + dG°<sub>s,298,D</sub>) − (aG°<sub>s,298,A</sub> + bG°<sub>s,298,B</sub>)", "ΔG°<sub>298 pư</sub> = (aG°<sub>s,298,A</sub> + bG°<sub>s,298,B</sub>) − (cG°<sub>s,298,C</sub> + dG°<sub>s,298,D</sub>)", "ΔG°<sub>298 pư</sub> = aG°<sub>s,298,A</sub> + bG°<sub>s,298,B</sub> − cG°<sub>s,298,C</sub> + dG°<sub>s,298,D</sub>", "ΔG°<sub>298 pư</sub> = aG°<sub>s,298,A</sub> + bG°<sub>s,298,B</sub> + cG°<sub>s,298,C</sub> − dG°<sub>s,298,D</sub>"], "ans": 0, "formula": "ΔG°_pư = Σsp − Σcđ", "explain": "Giống ΔH°_s và ΔS°: lấy sản phẩm trừ chất đầu.", "note": ""}, {"id": "c4_30", "ch": 4, "num": 30, "text": "Kết luận nào sau đây đúng", "opts": ["ΔG°<sub>s,298</sub> của các đơn chất bền = 0", "ΔG°<sub>s,298</sub> của các đơn chất bền < 0", "ΔG°<sub>s,298</sub> của các đơn chất bền > 0", "Chưa xác định được ΔG°<sub>s,298</sub> của các đơn chất bền"], "ans": 0, "formula": "Quy ước chuẩn: ΔH°_s = 0 và ΔG°_s = 0 với đơn chất bền", "explain": "Chọn A.", "note": ""}, {"id": "c4_31", "ch": 4, "num": 31, "text": "Trong công thức G = H − T.S. Cho biết G là gì?", "opts": ["Nhiệt dung riêng", "Nhiệt dung mol đẳng tích", "Entropi", "Thế đẳng nhiệt đẳng áp"], "ans": 3, "formula": "G = năng lượng tự do Gibbs (thế đẳng nhiệt đẳng áp)", "explain": "Chọn D.", "note": ""}, {"id": "c5_1", "ch": 5, "num": 1, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Hằng số cân bằng K<sub>p</sub> được tính theo công thức nào dưới đây biết P<sub>A</sub>, P<sub>B</sub>, P<sub>C</sub>, P<sub>D</sub> là áp suất riêng phần ở thời điểm cân bằng.", "opts": ["K<sub>p</sub> = (P<sub>C</sub><sup>c</sup>·P<sub>D</sub><sup>d</sup>) / (P<sub>A</sub><sup>a</sup>·P<sub>B</sub><sup>b</sup>)", "K<sub>p</sub> = (P<sub>A</sub><sup>a</sup>·P<sub>B</sub><sup>b</sup>) / (P<sub>C</sub><sup>c</sup>·P<sub>D</sub><sup>d</sup>)", "K<sub>p</sub> = (P<sub>C</sub><sup>c</sup>·P<sub>B</sub><sup>b</sup>) / (P<sub>A</sub><sup>a</sup>·P<sub>D</sub><sup>d</sup>)", "K<sub>p</sub> = (P<sub>A</sub><sup>a</sup>·P<sub>D</sub><sup>d</sup>) / (P<sub>C</sub><sup>c</sup>·P<sub>B</sub><sup>b</sup>)"], "ans": 0, "formula": "K_p = (Sản phẩm) / (Chất đầu)", "explain": "Tử số là tích áp suất sản phẩm, mẫu số là chất đầu với số mũ là hệ số cân bằng.", "note": ""}, {"id": "c5_2", "ch": 5, "num": 2, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Phản ứng thu nhiệt thì khi tăng nhiệt độ cân bằng dịch chuyển theo chiều nào?", "opts": ["Phản ứng dịch chuyển theo chiều thuận", "Phản ứng dịch chuyển theo chiều nghịch", "Phản ứng ở trạng thái cân bằng", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "Tăng T → dịch chuyển theo chiều thu nhiệt", "explain": "Vì chiều thuận thu nhiệt nên tăng T đẩy cân bằng sang chiều thuận.", "note": ""}, {"id": "c5_3", "ch": 5, "num": 3, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Khi tăng nồng độ chất C thì cân bằng dịch chuyển theo chiều nào?", "opts": ["Phản ứng dịch chuyển theo chiều thuận", "Phản ứng dịch chuyển theo chiều nghịch", "Phản ứng ở trạng thái cân bằng", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "Tăng [sản phẩm C] → chống lại bằng cách giảm C", "explain": "Cân bằng dịch chuyển theo chiều nghịch.", "note": ""}, {"id": "c5_4", "ch": 5, "num": 4, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Phản ứng tỏa nhiệt thì tăng nhiệt độ cân bằng dịch chuyển theo chiều nào?", "opts": ["Phản ứng dịch chuyển theo chiều thuận", "Phản ứng dịch chuyển theo chiều nghịch", "Phản ứng ở trạng thái cân bằng", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "Tăng T → theo chiều thu nhiệt (ngược với tỏa nhiệt)", "explain": "Chiều thuận tỏa nhiệt ⇒ tăng T dịch chuyển theo chiều nghịch.", "note": ""}, {"id": "c5_5", "ch": 5, "num": 5, "text": "Cho phản ứng CO<sub>(k)</sub> + H<sub>2</sub>O<sub>(k)</sub> ⇄ CO<sub>2(k)</sub> + H<sub>2(k)</sub> khi tăng áp suất cân bằng dịch chuyển theo chiều nào?", "opts": ["Phản ứng dịch chuyển theo chiều thuận", "Phản ứng dịch chuyển theo chiều nghịch", "Áp suất không ảnh hưởng đến chuyển dịch cân bằng", "Tất cả các đáp án đều sai"], "ans": 2, "formula": "Δn_khí = (1+1) − (1+1) = 0", "explain": "Số mol khí 2 vế bằng nhau nên áp suất không ảnh hưởng đến cân bằng.", "note": ""}, {"id": "c5_6", "ch": 5, "num": 6, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Khi tăng áp suất của hệ cân bằng thì cân bằng sẽ dịch chuyển theo chiều nào?", "opts": ["Cân bằng dịch chuyển theo chiều làm giảm số phân tử khí của hệ", "Cân bằng dịch chuyển theo chiều tăng số phân tử khí của hệ", "Cân bằng sẽ dịch chuyển theo chiều tạo ra sản phẩm của phản ứng", "Tất cả các đáp án đều sai"], "ans": 0, "formula": "Tăng P → giảm số phân tử khí", "explain": "Theo đúng nguyên lý Le Chatelier.", "note": ""}, {"id": "c5_7", "ch": 5, "num": 7, "text": "Cho phản ứng N<sub>2(k)</sub> + 3H<sub>2(k)</sub> ⇄ 2NH<sub>3(k)</sub>. Biết phản ứng trên là phản ứng tỏa nhiệt, theo nguyên lý chuyển dịch cân bằng, để thu được hiệu suất NH<sub>3</sub> càng cao thì cần:", "opts": ["Giảm nhiệt độ của hệ", "Tăng nhiệt độ của hệ", "Giữ nguyên nhiệt độ", "Nhiệt độ không ảnh hưởng"], "ans": 0, "formula": "Chiều thuận tỏa nhiệt ⇒ giảm T đẩy sang thuận", "explain": "Giảm nhiệt độ làm cân bằng dịch chuyển về phía tỏa nhiệt (tạo thêm NH₃).", "note": ""}, {"id": "c5_8", "ch": 5, "num": 8, "text": "Cho phản ứng N<sub>2(k)</sub> + 3H<sub>2(k)</sub> ⇄ 2NH<sub>3(k)</sub>. Theo nguyên lý chuyển dịch cân bằng, để thu được hiệu suất NH<sub>3</sub> càng cao thì cần:", "opts": ["Tăng áp suất", "Giảm áp suất", "Giữ nguyên áp suất", "Áp suất không ảnh hưởng"], "ans": 0, "formula": "4 mol khí → 2 mol khí: tăng P đẩy sang thuận", "explain": "Tăng áp suất làm cân bằng dịch chuyển theo chiều giảm số mol khí.", "note": ""}, {"id": "c5_9", "ch": 5, "num": 9, "text": "Cho phản ứng aA + bB ⇄ cC + dD. Hằng số cân bằng K<sub>c</sub> được tính theo công thức nào dưới đây biết [A], [B], [C], [D] là nồng độ ở thời điểm cân bằng.", "opts": ["K<sub>c</sub> = ([C]<sup>c</sup>[D]<sup>d</sup>) / ([A]<sup>a</sup>[B]<sup>b</sup>)", "K<sub>c</sub> = ([A]<sup>a</sup>[D]<sup>d</sup>) / ([C]<sup>c</sup>[B]<sup>b</sup>)", "K<sub>c</sub> = ([C]<sup>c</sup>[B]<sup>b</sup>) / ([A]<sup>a</sup>[D]<sup>d</sup>)", "K<sub>c</sub> = ([A]<sup>a</sup>[B]<sup>b</sup>) / ([C]<sup>c</sup>[D]<sup>d</sup>)"], "ans": 0, "formula": "K_c = ([C]^c[D]^d) / ([A]^a[B]^b)", "explain": "Tương tự K_p: sản phẩm chia chất đầu.", "note": ""}, {"id": "c5_10", "ch": 5, "num": 10, "text": "Phản ứng tổng hợp amoniac: N<sub>2</sub> + 3H<sub>2</sub> ⇄ 2NH<sub>3</sub>. Biết nồng độ mol/l lúc cân bằng: [N<sub>2</sub>] = 0,01M; [H<sub>2</sub>] = 1,00M; [NH<sub>3</sub>] = 0,2M. Hằng số cân bằng của phản ứng:", "opts": ["K<sub>c</sub> = 4,9", "K<sub>c</sub> = 4,6", "K<sub>c</sub> = 4,5", "K<sub>c</sub> = 4"], "ans": 3, "formula": "K_c = [NH₃]² / ([N₂]·[H₂]³)", "explain": "K_c = 0,2² / (0,01 × 1³) = 0,04 / 0,01 = 4.", "note": ""}, {"id": "c5_11", "ch": 5, "num": 11, "text": "Xét hệ cân bằng: CO<sub>(k)</sub> + Cl<sub>2(k)</sub> ⇌ COCl<sub>2(k)</sub>, ΔH < 0. Sự thay đổi nào dưới đây dẫn đến cân bằng chuyển dịch theo chiều thuận:", "opts": ["Tăng nhiệt độ", "Giảm nhiệt độ", "Giảm áp suất", "Tăng nồng độ COCl<sub>2</sub>"], "ans": 1, "formula": "ΔH < 0 (tỏa nhiệt) ⇒ giảm T đẩy sang thuận", "explain": "Giảm P hay tăng [COCl₂] đều đẩy sang nghịch.", "note": ""}, {"id": "c5_12", "ch": 5, "num": 12, "text": "Cho phản ứng: 2SO<sub>2(k)</sub> + O<sub>2(k)</sub> ⇌ 2SO<sub>3(k)</sub> là phản ứng tỏa nhiệt. Để được nhiều SO<sub>3</sub> hơn thì cần chọn phương pháp nào:", "opts": ["Giảm nhiệt độ", "Tăng áp suất", "Thêm O<sub>2</sub>", "Cả ba phương pháp"], "ans": 3, "formula": "Tỏa nhiệt (giảm T), 3→2 mol khí (tăng P), thêm chất đầu (O₂)", "explain": "Cả ba biện pháp đều đẩy cân bằng sang chiều thuận.", "note": ""}, {"id": "c5_13", "ch": 5, "num": 13, "text": "Khí HI được tạo thành theo phản ứng: H<sub>2(k)</sub> + I<sub>2(k)</sub> ⇄ 2HI<sub>(k)</sub>. Xác định K<sub>c</sub> biết [H<sub>2</sub>] = [I<sub>2</sub>] = 2 (mol/lít) và [HI] = 3 (mol/l)", "opts": ["K<sub>c</sub> = 2,29", "K<sub>c</sub> = 2,28", "K<sub>c</sub> = 2,27", "K<sub>c</sub> = 2,25"], "ans": 3, "formula": "K_c = [HI]² / ([H₂]·[I₂])", "explain": "K_c = 3² / (2 × 2) = 9/4 = 2,25.", "note": ""}, {"id": "c5_14", "ch": 5, "num": 14, "text": "Hệ đã đạt trạng thái cân bằng khi:", "opts": ["Hàm lượng các chất phản ứng cũng như hàm lượng các sản phẩm không đổi", "Hàm lượng các chất phản ứng thay đổi hàm lượng các sản phẩm không đổi", "Hàm lượng các chất phản ứng không đổi hàm lượng các sản phẩm thay đổi", "Hàm lượng các chất phản ứng cũng như hàm lượng các sản phẩm thay đổi"], "ans": 0, "formula": "Trạng thái cân bằng: v_thuận = v_nghịch ⇒ nồng độ không đổi", "explain": "Chọn A.", "note": ""}, {"id": "c5_15", "ch": 5, "num": 15, "text": "Có thể xác định hằng số cân bằng dựa theo công thức nào sau đây:", "opts": ["ΔG° = −RT ln K<sub>p</sub>", "ΔG° = RT ln K<sub>p</sub>", "ΔH° = −RT ln K<sub>p</sub>", "ΔH° = RT ln K<sub>p</sub>"], "ans": 0, "formula": "ΔG° = −R·T·ln K_p", "explain": "Chú ý dấu trừ (−) và hàm ΔG° (không phải ΔH°).", "note": ""}, {"id": "c5_16", "ch": 5, "num": 16, "text": "Nếu ΔH° và ΔS° không thay đổi theo nhiệt độ và K<sub>1</sub>, K<sub>2</sub> là hằng số cân bằng ở các nhiệt độ T<sub>1</sub> và T<sub>2</sub> thì ta có:", "opts": ["ln(K<sub>2</sub>/K<sub>1</sub>) = −(ΔH°/R)(1/T<sub>2</sub> − 1/T<sub>1</sub>)", "ln(K<sub>2</sub>/K<sub>1</sub>) = (ΔH°/R)(1/T<sub>2</sub> − 1/T<sub>1</sub>)", "ln(K<sub>1</sub>/K<sub>2</sub>) = −(ΔH°/R)(1/T<sub>2</sub> − 1/T<sub>1</sub>)", "ln(K<sub>2</sub>/K<sub>1</sub>) = −(ΔH°/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>)"], "ans": 0, "formula": "Phương trình đẳng áp Van 't Hoff", "explain": "ln(K₂/K₁) = −(ΔH°/R)·(1/T₂ − 1/T₁). Kiểm tra nhanh: phản ứng thu nhiệt (ΔH°>0), tăng T (T₂>T₁) → (1/T₂−1/T₁)<0 → nhân dấu trừ thành dương → K₂>K₁ (đúng!).", "note": ""}, {"id": "c5_17", "ch": 5, "num": 17, "text": "Phản ứng thuận nghịch là phản ứng:", "opts": ["Xảy ra đồng thời theo hai chiều ngược nhau trong cùng một điều kiện.", "Xảy ra theo chiều từ trái sang phải", "Xảy ra theo chiều từ phải sang trái", "Phản ứng tự xảy ra cho đến khi hết các chất phản ứng."], "ans": 0, "formula": "Thuận nghịch = 2 chiều đồng thời trong cùng điều kiện", "explain": "Chọn A.", "note": ""}, {"id": "c5_18", "ch": 5, "num": 18, "text": "Cho phản ứng FeO<sub>(r)</sub> + CO<sub>(k)</sub> ⇄ Fe<sub>(r)</sub> + CO<sub>2(k)</sub>. Hằng số cân bằng K<sub>p</sub> của phản ứng được tính theo công thức:", "opts": ["K<sub>p</sub> = P<sub>CO<sub>2</sub></sub> / P<sub>CO</sub>", "K<sub>p</sub> = P<sub>CO</sub> / P<sub>CO<sub>2</sub></sub>", "K<sub>p</sub> = (P<sub>FeO</sub>·P<sub>CO<sub>2</sub></sub>)/(P<sub>Fe</sub>·P<sub>CO</sub>)", "ΔK<sub>p</sub> = (P<sub>FeO</sub>·P<sub>CO</sub>)/(P<sub>Fe</sub>·P<sub>CO<sub>2</sub></sub>)"], "ans": 0, "formula": "Loại bỏ chất rắn (FeO, Fe) khỏi biểu thức K_p", "explain": "Chỉ giữ lại 2 chất khí CO₂ và CO → K_p = P_CO₂ / P_CO.", "note": ""}, {"id": "c5_19", "ch": 5, "num": 19, "text": "Theo nguyên lí chuyển dịch cân bằng Le Chatelier, một hệ đang ở trạng thái cân bằng nếu chịu tác dụng bên ngoài như thay đổi nồng độ, nhiệt độ, áp suất thì cân bằng chuyển dịch về phía:", "opts": ["Làm giảm tác dụng bên ngoài đó", "Tăng tác dụng bên ngoài đó", "Không thay đổi chuyển dịch cân bằng", "Có thể tăng hoặc giảm sự tác dụng đó"], "ans": 0, "formula": "Le Chatelier: chống lại (làm giảm) tác động bên ngoài", "explain": "Chọn A.", "note": ""}, {"id": "c5_20", "ch": 5, "num": 20, "text": "Hằng số cân bằng phụ thuộc vào:", "opts": ["Nhiệt độ", "Nồng độ", "Chất xúc tác", "Áp suất"], "ans": 0, "formula": "Hằng số K chỉ phụ thuộc NHIỆT ĐỘ (và bản chất phản ứng)", "explain": "Không phụ thuộc nồng độ, áp suất hay chất xúc tác.", "note": ""}, {"id": "c5_21", "ch": 5, "num": 21, "text": "Cho phản ứng: CO<sub>(k)</sub> + H<sub>2</sub>O<sub>(k)</sub> ⇄ CO<sub>2(k)</sub> + H<sub>2(k)</sub>. Tính K<sub>p</sub> tại 850°C biết P<sub>CO</sub> = 0,3 atm; P<sub>H2O</sub> = 1 atm; P<sub>H2</sub> = 0,2 atm; P<sub>CO2</sub> = 1,5 atm:", "opts": ["3", "2", "1", "0,5"], "ans": 2, "formula": "K_p = (P_CO₂ · P_H₂) / (P_CO · P_H₂O)", "explain": "K_p = (1,5 × 0,2) / (0,3 × 1) = 0,3 / 0,3 = 1.", "note": ""}, {"id": "c5_22", "ch": 5, "num": 22, "text": "Phản ứng thuận nghịch là gì?", "opts": ["Là phản ứng mà ở trong cùng một điều kiện phản ứng có thể xảy ra theo hai chiều ngược nhau. Khi viết phương trình phản ứng ta phải dùng 2 mũi tên ngược chiều thay cho dấu bằng.", "Là phản ứng hóa học xảy ra cho đến khi chỉ còn lại một lượng không đáng kể chất phản ứng.", "Là phản ứng khi viết phương trình phản ứng ta phải dùng 2 mũi tên ngược chiều thay cho dấu bằng.", "Là phản ứng có thể xảy ra 2 chiều tại các điều kiện khác nhau"], "ans": 0, "formula": "Định nghĩa chuẩn: cùng điều kiện + 2 chiều ngược nhau", "explain": "A đầy đủ nhất (C thiếu ý điều kiện, D sai 'điều kiện khác nhau').", "note": ""}, {"id": "c5_23", "ch": 5, "num": 23, "text": "Một hệ đang ở trạng thái cân bằng nếu tăng nhiệt độ của hệ thì cân bằng sẽ dịch chuyển về phía nào?", "opts": ["Chuyển dịch về phía phản ứng thu nhiệt", "Chuyển dịch về phía phản ứng tỏa nhiệt", "Hệ không thay đổi trạng thái cân bằng", "Tất cả các đáp án trên đều sai"], "ans": 0, "formula": "Tăng T → thu nhiệt | Giảm T → tỏa nhiệt", "explain": "Chọn A.", "note": ""}, {"id": "c5_24", "ch": 5, "num": 24, "text": "Một hệ đang ở trạng thái cân bằng nếu giảm nhiệt độ của hệ thì cân bằng sẽ dịch chuyển về phía nào?", "opts": ["Phản ứng dịch chuyển theo chiều thuận", "Chuyển dịch về phía phản ứng tỏa nhiệt", "Chuyển dịch về phía phản ứng thu nhiệt", "Tất cả các đáp án trên đều đúng"], "ans": 1, "formula": "Giảm T → tỏa nhiệt", "explain": "Hệ tự tỏa nhiệt để chống lại việc bị làm lạnh.", "note": ""}, {"id": "c5_25", "ch": 5, "num": 25, "text": "Hằng số K<sub>p</sub> được xác định bằng công thức nào dưới đây?", "opts": ["K<sub>p</sub> = 10<sup>ΔG/(2,303.R.T)</sup>", "K<sub>p</sub> = 10<sup>−ΔG/(2,303.R.T)</sup>", "K<sub>p</sub> = 10<sup>−ΔG/(R.T)</sup>", "K<sub>p</sub> = 10<sup>−2,303.ΔG/(R.T)</sup>"], "ans": 1, "formula": "ΔG° = −RT lnK_p = −2,303·RT·lgK_p ⇒ K_p = 10^(−ΔG° / 2,303RT)", "explain": "Vì ln(x) = 2,303·lg(x) nên chuyển về cơ số 10 ta chia cho 2,303RT.", "note": ""}, {"id": "c5_26", "ch": 5, "num": 26, "text": "Cho phản ứng N<sub>2</sub>O<sub>4(k)</sub> ⇄ 2NO<sub>2(k)</sub> với áp suất hỗn hợp khí trong bình lúc cân bằng là 1 atm, tổng số mol hỗn hợp khí, số mol N<sub>2</sub>O<sub>4</sub>, số mol NO<sub>2</sub> lúc cân bằng lần lượt là 0,24 mol; 0,16 mol; 0,08 mol. Hỏi áp suất riêng phần của N<sub>2</sub>O<sub>4(k)</sub> lúc cân bằng là bao nhiêu?", "opts": ["1/3 atm", "4/3 atm", "2/3 atm", "1/2 atm"], "ans": 2, "formula": "P_i = (n_i / n_tổng) · P", "explain": "P(N₂O₄) = (0,16 / 0,24) × 1 = 2/3 atm.", "note": ""}, {"id": "c5_27", "ch": 5, "num": 27, "text": "Photgen được tạo thành từ phản ứng: CO<sub>(k)</sub> + Cl<sub>2(k)</sub> ⇄ COCl<sub>2(k)</sub>. Để thu được nhiều photgen hơn cần thay đổi áp suất của hệ như thế nào?", "opts": ["Cần tăng áp suất của hệ", "Cần giảm áp suất của hệ", "Giảm nhiệt độ của hệ", "Tăng nhiệt độ của hệ"], "ans": 0, "formula": "2 mol khí → 1 mol khí: tăng P đẩy sang thuận", "explain": "Đề hỏi thay đổi ÁP SUẤT → Cần tăng áp suất của hệ.", "note": ""}, {"id": "c5_28", "ch": 5, "num": 28, "text": "Khí HI được tạo thành theo phản ứng: H<sub>2(k)</sub> + I<sub>2(k)</sub> ⇄ 2HI<sub>(k)</sub>. Khi hỗn hợp gồm I<sub>2</sub> và H<sub>2</sub> đạt cân bằng ở 470°C thì có chứa 1,9g I<sub>2</sub>. Biết I = 127. Xác định số mol I<sub>2</sub> ở trạng thái cân bằng.", "opts": ["0,005 mol", "0,006 mol", "0,007 mol", "0,008 mol"], "ans": 2, "formula": "n = m / M (M của I₂ = 127×2 = 254)", "explain": "n(I₂) = 1,9 / 254 ≈ 0,00748 mol → Chọn C (0,007 mol).", "note": ""}, {"id": "c5_29", "ch": 5, "num": 29, "text": "Photgen được tạo thành từ phản ứng: CO<sub>(k)</sub> + Cl<sub>2(k)</sub> ⇄ COCl<sub>2(k)</sub>. Biết nồng độ ban đầu [CO] = [Cl<sub>2</sub>] = 2 (mol/l) và [COCl<sub>2</sub>] = 1 (mol/l). Nồng độ COCl<sub>2(k)</sub> lúc cân bằng nằm trong khoảng nào sau đây?", "opts": ["0 < n<sub>COCl2</sub> < 0,5", "2 < n<sub>COCl2</sub> < 4", "0 < n<sub>COCl2</sub> < 1", "1 < n<sub>COCl2</sub> < 3"], "ans": 3, "formula": "Cân bằng dịch chuyển tạo thêm sản phẩm: 1 < [COCl₂]_cb < 1 + 2 = 3", "explain": "Nếu phản ứng xảy ra hoàn toàn theo chiều thuận, max [COCl₂] = 1 + 2 = 3 mol/l; tối thiểu > 1 → Chọn D.", "note": ""}, {"id": "c5_30", "ch": 5, "num": 30, "text": "Có cân bằng sau: N<sub>2</sub>O<sub>4(k)</sub> ⇄ 2NO<sub>2(k)</sub>. Cho 18,4g N<sub>2</sub>O<sub>4</sub> vào bình dung tích 5,904 lít ở 27°C. Lúc cân bằng áp suất của hỗn hợp khí trong bình là 1 atm. Tổng số mol khí lúc cân bằng là?", "opts": ["0,22", "0,24", "0,28", "0,27"], "ans": 1, "formula": "n_tổng = (P · V) / (R · T)", "explain": "T = 27 + 273 = 300 K; n = (1 × 5,904) / (0,082 × 300) = 5,904 / 24,6 = 0,24 mol.", "note": ""}, {"id": "c6_1", "ch": 6, "num": 1, "text": "Theo định luật tác dụng khối lượng, đối với phản ứng aA + bB → pC, tốc độ phản ứng được tính theo công thức v = k[A]<sup>n</sup>[B]<sup>m</sup>, kết luận nào sau đây là đúng:", "opts": ["m = a, n = b", "m, n được tính theo lý thuyết", "m, n là giá trị thực nghiệm", "m, n là hệ số cân bằng của phản ứng"], "ans": 2, "formula": "m, n trong phương trình tốc độ luôn xác định từ THỰC NGHIỆM", "explain": "Chỉ khi là phản ứng đơn giản (1 giai đoạn) thì m, n mới bằng hệ số cân bằng.", "note": ""}, {"id": "c6_2", "ch": 6, "num": 2, "text": "Các yếu tố ảnh hưởng đến tốc độ phản ứng bao gồm:", "opts": ["Nồng độ, nhiệt độ, áp suất", "Nhiệt độ, nồng độ, chất xúc tác", "Nồng độ, áp suất, chất xúc tác", "Nhiệt độ, áp suất, chất xúc tác"], "ans": 1, "formula": "3 yếu tố chính: Nhiệt độ, Nồng độ, Chất xúc tác", "explain": "Chọn B.", "note": ""}, {"id": "c6_3", "ch": 6, "num": 3, "text": "Tốc độ của một phản ứng được biểu diễn bằng công thức v = k[A]<sup>2</sup>[B]<sup>1</sup>. Bậc của phản ứng bằng", "opts": ["Bậc 2", "Bậc 1", "Bậc 3", "Bậc 0"], "ans": 2, "formula": "Bậc phản ứng = tổng các số mũ = m + n", "explain": "Bậc = 2 + 1 = 3.", "note": ""}, {"id": "c6_4", "ch": 6, "num": 4, "text": "Phản ứng: H<sub>2</sub> + I<sub>2</sub> ⇌ 2HI là phản ứng đơn giản, vậy bậc của phản ứng bằng:", "opts": ["2", "0", "1", "3"], "ans": 0, "formula": "Phản ứng đơn giản: bậc = tổng hệ số chất tham gia", "explain": "v = k[H₂]¹[I₂]¹ ⇒ Bậc = 1 + 1 = 2.", "note": ""}, {"id": "c6_5", "ch": 6, "num": 5, "text": "Khi tăng nhiệt độ phản ứng thì tốc độ phản ứng:", "opts": ["Tăng lên", "Giảm đi", "Có thể tăng hoặc giảm", "Không đổi"], "ans": 0, "formula": "Tăng T ⇒ phân tử va chạm hiệu quả nhiều hơn ⇒ v tăng", "explain": "Chọn A.", "note": ""}, {"id": "c6_6", "ch": 6, "num": 6, "text": "Cho phản ứng aA + bB → cC. Khi tăng nồng độ A và B thì tốc độ phản ứng:", "opts": ["Tăng lên", "Giảm đi", "Có thể tăng hoặc giảm", "Không đổi"], "ans": 0, "formula": "Tăng nồng độ chất phản ứng ⇒ v tăng", "explain": "Theo định luật tác dụng khối lượng.", "note": ""}, {"id": "c6_7", "ch": 6, "num": 7, "text": "Nếu gọi k<sub>1</sub>, k<sub>2</sub> là hằng số tốc độ phản ứng tại các nhiệt độ tương ứng T<sub>1</sub>, T<sub>2</sub> thì phương trình Arrhenius được biểu diễn bởi công thức:", "opts": ["ln(k<sub>1</sub>/k<sub>2</sub>) = (E<sub>a</sub>/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>)", "ln(k<sub>2</sub>/k<sub>1</sub>) = −(E<sub>a</sub>/R)(1/T<sub>2</sub> − 1/T<sub>1</sub>)", "ln(k<sub>2</sub>/k<sub>1</sub>) = −(E<sub>a</sub>/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>)", "ln(k<sub>1</sub>/k<sub>2</sub>) = −(E<sub>a</sub>/R)(1/T<sub>2</sub> − 1/T<sub>1</sub>)"], "ans": 1, "formula": "ln(k₂/k₁) = −(E_a / R)·(1/T₂ − 1/T₁)", "explain": "Kiểm tra dấu nhanh: Khi T₂ > T₁ thì k₂ > k₁ (VT > 0). Ở B: (1/T₂ − 1/T₁) < 0, nhân dấu trừ thành > 0 → B ĐÚNG! File PDF gốc tô đỏ nhầm đáp án A.", "note": "File PDF gốc tô đỏ nhầm đáp án A (bị sai dấu). Đáp án đúng là B."}, {"id": "c6_8", "ch": 6, "num": 8, "text": "Chất làm biến đổi tốc độ của phản ứng nhưng nó không có trong thành phần của sản phẩm cuối cùng của phản ứng được gọi là", "opts": ["Chất xúc tác", "Chất tham gia", "Chất sản phẩm", "Sản phẩm trung gian"], "ans": 0, "formula": "Chất xúc tác: tăng tốc độ, hoàn nguyên sau phản ứng", "explain": "Chọn A.", "note": ""}, {"id": "c6_9", "ch": 6, "num": 9, "text": "Khi thêm chất xúc tác vào phản ứng thì đại lượng nào sau đây thay đổi:", "opts": ["Năng lượng hoạt hóa E*", "Hiệu ứng nhiệt của phản ứng ΔH", "Thế đẳng áp đẳng tích ΔG", "Hằng số cân bằng của phản ứng K<sub>cb</sub>"], "ans": 0, "formula": "Xúc tác làm GIẢM năng lượng hoạt hóa E*", "explain": "ΔH, ΔG và K_cb không bị chất xúc tác làm thay đổi.", "note": ""}, {"id": "c6_10", "ch": 6, "num": 10, "text": "Biểu thức tốc độ phản ứng của phản ứng A<sub>(k)</sub> + B<sub>(k)</sub> ⇄ C<sub>(k)</sub> có dạng v = k.C<sub>A</sub><sup>m</sup>.C<sub>B</sub><sup>n</sup>. Phản ứng trên là phản ứng bậc 2 khi:", "opts": ["m = 1, n = 1", "m = 2, n = 0", "m = 0, n = 2", "Tất cả các đáp án đều đúng"], "ans": 3, "formula": "Bậc 2 ⇔ m + n = 2", "explain": "Cả 3 cặp (1+1), (2+0), (0+2) đều có tổng bằng 2.", "note": ""}, {"id": "c6_11", "ch": 6, "num": 11, "text": "Cho phản ứng: 2A<sub>(k)</sub> + B<sub>(k)</sub> ⇄ C<sub>(k)</sub>. Biểu thức tốc độ phản ứng phải là:", "opts": ["v = k.C<sub>A</sub><sup>2</sup>.C<sub>C</sub>", "v = k.C<sub>C</sub>", "v = k.C<sub>A</sub><sup>m</sup>.C<sub>B</sub><sup>n</sup>, với m và n là những giá trị tìm được từ thực nghiệm.", "v = k.C<sub>A</sub><sup>m</sup>.C<sub>B</sub><sup>n</sup>, với m và n là những giá trị tìm được từ phương trình phản ứng"], "ans": 2, "formula": "v = k·C_A^m·C_B^n (m, n từ thực nghiệm)", "explain": "Không thể suy trực tiếp từ phương trình nếu đề không nói phản ứng đơn giản.", "note": ""}, {"id": "c6_12", "ch": 6, "num": 12, "text": "Cho phản ứng aA + bB = cC + dD có v = k[A]<sup>m</sup>[B]<sup>n</sup>. Bậc của phản ứng:", "opts": ["Luôn bằng (n + m)", "Bằng (c + d)", "Bằng (c+d) − (a+b)", "Bằng (a + b)"], "ans": 0, "formula": "Bậc phản ứng = m + n", "explain": "Chọn A.", "note": ""}, {"id": "c6_13", "ch": 6, "num": 13, "text": "Theo qui tắc Van’t Hoff nếu ở nhiệt độ T<sub>1</sub> tốc độ của phản ứng là v<sub>1</sub> thì ở nhiệt độ T<sub>2</sub> tốc độ của phản ứng sẽ là:", "opts": ["v<sub>2</sub> = γ<sup>(T<sub>2</sub>−T<sub>1</sub>)/10</sup>·v<sub>1</sub>", "v<sub>2</sub> = γ<sup>(T<sub>1</sub>−T<sub>2</sub>)/10</sup>·v<sub>1</sub>", "v<sub>2</sub> = γ<sup>(T<sub>2</sub>−T<sub>1</sub>)/5</sup>·v<sub>1</sub>", "v<sub>2</sub> = γ<sup>(T<sub>1</sub>−T<sub>2</sub>)/5</sup>·v<sub>1</sub>"], "ans": 0, "formula": "v₂ = v₁ · γ^((T₂ − T₁)/10)", "explain": "Nhớ mốc chia 10°C và lấy T₂ − T₁.", "note": ""}, {"id": "c6_14", "ch": 6, "num": 14, "text": "Cho phản ứng 2NO<sub>(k)</sub> + O<sub>2(k)</sub> ⇄ 2NO<sub>2(k)</sub>. Biểu thức thực nghiệm của tốc độ phản ứng là: v = k[NO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]. Kết luận nào sau đây là sai.", "opts": ["Bậc riêng của O<sub>2</sub> là 1", "Bậc phản ứng là 3", "Bậc riêng của NO<sub>2</sub> là 2", "Bậc phản ứng là 1"], "ans": 3, "formula": "Bậc phản ứng = 2 + 1 = 3", "explain": "Đề hỏi câu SAI → D sai (bậc phải là 3).", "note": ""}, {"id": "c6_15", "ch": 6, "num": 15, "text": "Xét phản ứng: CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH ⇄ CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH. Biết rằng: ở T = 283 K, k<sub>1</sub> = 2,5. Năng lượng hoạt hoá E<sub>a</sub> bằng 54340 J. Ở 293 K tốc độ phản ứng bằng:", "opts": ["k<sub>2</sub> = 5,5", "k<sub>2</sub> = 3,5", "k<sub>2</sub> = 2,5", "k<sub>2</sub> = 4,5"], "ans": 0, "formula": "ln(k₂/k₁) = −(E_a / R)·(1/T₂ − 1/T₁)", "explain": "ln(k₂/2,5) = −(54340/8,314)×(1/293 − 1/283) ≈ 0,788 ⇒ k₂ = 2,5 × e^0,788 ≈ 5,5.", "note": ""}, {"id": "c6_16", "ch": 6, "num": 16, "text": "Một phản ứng A + 2B = C bậc 1 đối với [A] và bậc 1 đối với [B], được thực hiện ở nhiệt độ không đổi.", "opts": ["Nếu [A], [B] và [C] đều gấp đôi, vận tốc phản ứng tăng gấp 8 lần.", "Nếu [A] và [B] đều tăng gấp đôi, vận tốc phản ứng tăng lên gấp 8 lần.", "Nếu [A] tăng gấp đôi, [B] tăng gấp ba, vận tốc phản ứng tăng lên gấp 6 lần.", "Nếu [A] và [B] đều tăng gấp ba, vận tốc phản ứng tăng lên gấp 6 lần."], "ans": 2, "formula": "v = k[A]¹[B]¹", "explain": "[A] tăng 2 lần, [B] tăng 3 lần ⇒ v tăng 2 × 3 = 6 lần.", "note": ""}, {"id": "c6_17", "ch": 6, "num": 17, "text": "Phản ứng CO<sub>(k)</sub> + Cl<sub>2(k)</sub> ⇌ COCl<sub>2(k)</sub> là phản ứng đơn giản. Nếu nồng độ CO tăng từ 0,1M lên 0,4M; nồng độ Cl<sub>2</sub> tăng từ 0,3M lên 0,9M thì tốc độ phản ứng thay đổi như thế nào?", "opts": ["Tăng 3 lần", "Tăng 4 lần", "tăng 7 lần", "Tăng 12 lần"], "ans": 3, "formula": "v = k[CO][Cl₂]", "explain": "[CO] tăng 0,4/0,1 = 4 lần; [Cl₂] tăng 0,9/0,3 = 3 lần ⇒ v tăng 4 × 3 = 12 lần.", "note": ""}, {"id": "c6_18", "ch": 6, "num": 18, "text": "Trong trường hợp có chất rắn tham gia phản ứng thì “nồng độ” của nó:", "opts": ["Không có mặt trong biểu thức toán học của định luật tác dụng khối lượng.", "Có mặt trong biểu thức toán học của định luật tác dụng khối lượng.", "Tuân theo định luật tác dụng khối lượng", "Bằng 0"], "ans": 0, "formula": "Chất rắn có nồng độ coi như không đổi → không ghi vào v", "explain": "Chọn A.", "note": ""}, {"id": "c6_19", "ch": 6, "num": 19, "text": "Đối với phản ứng một chiều, tốc độ phản ứng sẽ:", "opts": ["Không đổi theo thời gian.", "Giảm dần theo thời gian cho đến khi bằng không.", "Giảm dần theo thời gian cho đến khi bằng một hằng số khác không.", "Tăng dần theo thời gian."], "ans": 1, "formula": "Chất đầu cạn dần ⇒ v giảm dần về 0", "explain": "Khác với phản ứng thuận nghịch (dừng ở v_thuận = v_nghịch > 0).", "note": ""}, {"id": "c6_20", "ch": 6, "num": 20, "text": "Khi nhiệt độ tăng lên 30°C thì tốc độ phản ứng tăng 27 lần. Vậy hệ số nhiệt độ bằng:", "opts": ["2", "2,5", "3,0", "3,5"], "ans": 2, "formula": "v₂/v₁ = γ^(ΔT/10) ⇒ 27 = γ³", "explain": "27 = γ^(30/10) = γ³ ⇒ γ = 3,0.", "note": ""}, {"id": "c7_1", "ch": 7, "num": 1, "text": "Hệ phân tán keo có kích thước hạt phân tán là bao nhiêu", "opts": ["10<sup>−1</sup> m đến 10<sup>−4</sup> m", "10<sup>−7</sup> m đến 10<sup>−4</sup> m", "10<sup>−9</sup> m đến 10<sup>−7</sup> m", "Nhỏ hơn 10<sup>−10</sup> m"], "ans": 2, "formula": "Dung dịch thật < 10⁻⁹ m | Keo: 10⁻⁹ → 10⁻⁷ m | Huyền phù/nhũ tương > 10⁻⁷ m", "explain": "Chọn C.", "note": ""}, {"id": "c7_2", "ch": 7, "num": 2, "text": "Dung dịch có thể bao gồm", "opts": ["Dung dịch rắn", "Dung dịch lỏng", "Dung dịch khí", "Tất cả các đáp án"], "ans": 3, "formula": "Dung dịch tồn tại ở cả 3 trạng thái: rắn, lỏng, khí", "explain": "Ví dụ: hợp kim (rắn), nước muối (lỏng), không khí (khí).", "note": ""}, {"id": "c7_3", "ch": 7, "num": 3, "text": "Nồng độ mol/l được xác định khi biết", "opts": ["Số mol và thể tích", "Số mol và khối lượng", "Số mol và áp suất", "Tất cả các phương án"], "ans": 0, "formula": "C_M = n / V (V tính theo lít)", "explain": "Chọn A.", "note": ""}, {"id": "c7_4", "ch": 7, "num": 4, "text": "Các chất khi hoà tan đều thu vào hay toả ra một lượng nhiệt. Khi hoà tan phân đạm ure trong nước sẽ có hiện tượng nước lạnh đi vậy hiệu ứng nhiệt quá trình này là gì?", "opts": ["Thu nhiệt", "Toả nhiệt", "Không thay đổi", "Tuỳ khối lượng ure"], "ans": 0, "formula": "Nước lạnh đi ⇒ quá trình lấy nhiệt từ nước ⇒ THU nhiệt", "explain": "Chọn A.", "note": ""}, {"id": "c7_5", "ch": 7, "num": 5, "text": "Tính chất đặc biệt của dung dịch chất điện ly được giải thích bằng học thuyết nào?", "opts": ["Thuyết điện ly Arrhenius", "Thuyết axit – Bazo", "Thuyết trạng thái chuyển tiếp", "Tất cả các đáp án trên đều sai"], "ans": 0, "formula": "Thuyết điện ly Arrhenius giải thích sự phân ly ion", "explain": "Chọn A.", "note": ""}, {"id": "c7_6", "ch": 7, "num": 6, "text": "Trong các chất sau, chất nào là axit yếu", "opts": ["HCl", "CH<sub>3</sub>COOH", "NaOH", "NH<sub>3</sub>"], "ans": 1, "formula": "CH₃COOH (axit axetic) là axit yếu", "explain": "HCl là axit mạnh; NaOH là bazơ mạnh; NH₃ là bazơ yếu.", "note": ""}, {"id": "c7_7", "ch": 7, "num": 7, "text": "pH phù hợp với hầu hết sinh vật sống là khoảng bao nhiêu?", "opts": ["5", "6", "7", "8"], "ans": 2, "formula": "Môi trường trung tính (pH ≈ 7)", "explain": "Đa số sinh vật sống thích nghi tốt quanh pH trung tính (~7).", "note": ""}, {"id": "c7_8", "ch": 7, "num": 8, "text": "Tính pH của dung dịch HCl nồng độ 0,01M", "opts": ["1,0", "1,5", "2,0", "2,5"], "ans": 2, "formula": "Axit mạnh: pH = −lg C_A", "explain": "pH = −lg(0,01) = −lg(10⁻²) = 2,0.", "note": ""}, {"id": "c7_9", "ch": 7, "num": 9, "text": "Tính pH của dung dịch KOH có nồng độ 0,1M", "opts": ["14", "13", "12", "11"], "ans": 1, "formula": "Bazơ mạnh: pH = 14 + lg C_B", "explain": "pH = 14 + lg(0,1) = 14 − 1 = 13.", "note": ""}, {"id": "c7_10", "ch": 7, "num": 10, "text": "Công thức tính pH của dung dịch axit mạnh", "opts": ["pH = −lgC<sub>A</sub>", "pH = (pK<sub>a</sub> − lgC<sub>a</sub>).1/2", "pH = 14 + lgC<sub>B</sub>", "pH = 14 − (pK<sub>b</sub> − lgC<sub>B</sub>).1/2"], "ans": 0, "formula": "Axit mạnh: pH = −lg C_A", "explain": "B là axit yếu; C là bazơ mạnh; D là bazơ yếu.", "note": ""}, {"id": "c7_11", "ch": 7, "num": 11, "text": "Công thức tính pH của dung dịch bazo mạnh", "opts": ["pH = −lgC<sub>A</sub>", "pH = (pK<sub>a</sub> − lgC<sub>a</sub>).1/2", "pH = 14 + lgC<sub>B</sub>", "pH = 14 − (pK<sub>b</sub> − lgC<sub>B</sub>).1/2"], "ans": 2, "formula": "Bazơ mạnh: pH = 14 + lg C_B", "explain": "Vì pOH = −lg C_B ⇒ pH = 14 − pOH = 14 + lg C_B.", "note": ""}, {"id": "c7_12", "ch": 7, "num": 12, "text": "Chất dễ tan là chất có độ hòa tan (S) như thế nào?", "opts": ["S > 10", "S > 1", "S > 0,1", "S > 0,01"], "ans": 0, "formula": "S > 10 g/100g nước ⇒ Chất dễ tan", "explain": "Chọn A.", "note": ""}, {"id": "c7_13", "ch": 7, "num": 13, "text": "Độ hoà tan của chất rắn trong dung dịch lỏng phụ thuộc vào những yếu tố nào", "opts": ["Bản chất của chất rắn", "Nhiệt độ", "Bản chất của chất rắn và nhiệt độ", "Áp suất"], "ans": 2, "formula": "Độ tan chất rắn phụ thuộc bản chất & nhiệt độ", "explain": "Áp suất hầu như chỉ ảnh hưởng đến độ tan của chất khí.", "note": ""}, {"id": "c7_14", "ch": 7, "num": 14, "text": "Dung dịch loãng của các chất điện ly có tính chất đặc biệt gì so với định luật Van’t Hoff.", "opts": ["Tăng nhiệt độ sôi", "Giảm nhiệt độ kết tinh", "Giảm áp suất hơi", "Tất cả các đáp án"], "ans": 3, "formula": "Hệ số đẳng trương i > 1 làm tăng Δt_s, Δt_đ, ΔP", "explain": "Cả 3 hiện tượng đều xảy ra mạnh hơn so với dung dịch không điện ly.", "note": ""}, {"id": "c7_15", "ch": 7, "num": 15, "text": "Đối với nước nguyên chất tích nồng độ [H<sub>3</sub>O<sup>+</sup>].[OH<sup>−</sup>] của nước ở 25°C là bao nhiêu?", "opts": ["10<sup>−10</sup>", "10<sup>−14</sup>", "10<sup>10</sup>", "10<sup>14</sup>"], "ans": 1, "formula": "Tích số ion của nước: K_w = 10⁻¹⁴ (25°C)", "explain": "Suy ra pH + pOH = 14.", "note": ""}, {"id": "c7_16", "ch": 7, "num": 16, "text": "Axit mạnh có hằng số axit K<sub>a</sub> là như thế nào?", "opts": ["Vô cùng lớn", "Vô cùng nhỏ", "Khoảng 100", "Khoảng 1000"], "ans": 0, "formula": "Axit phân ly hoàn toàn ⇒ K_a rất lớn (vô cùng lớn)", "explain": "Chọn A.", "note": ""}, {"id": "c7_17", "ch": 7, "num": 17, "text": "Theo học thuyết axit – bazo của Bronsted thì mối quan hệ của pK<sub>a</sub> + pK<sub>b</sub> như thế nào?", "opts": ["Luôn bằng 10", "Luôn bằng 14", "Luôn bằng 18", "Tuỳ vào công thức của axit"], "ans": 1, "formula": "K_a · K_b = K_w = 10⁻¹⁴ ⇒ pK_a + pK_b = 14", "explain": "Áp dụng cho cặp axit – bazơ liên hợp trong nước ở 25°C.", "note": ""}, {"id": "c7_18", "ch": 7, "num": 18, "text": "Phản ứng thuỷ phân NH<sub>4</sub>Cl tạo ra môi trường gì?", "opts": ["Trung tính", "Axit", "Bazo", "Tuỳ thuộc vào nồng độ NH<sub>4</sub>Cl"], "ans": 1, "formula": "Muối của axit mạnh (HCl) + bazơ yếu (NH₃) ⇒ Axit", "explain": "Ion NH₄⁺ thủy phân sinh ra H₃O⁺ (H⁺).", "note": ""}, {"id": "c7_19", "ch": 7, "num": 19, "text": "Phản ứng thuỷ phân CH<sub>3</sub>COONa tạo ra môi trường gì?", "opts": ["Trung tính", "Axit", "Bazo", "Tuỳ thuộc vào nồng độ CH<sub>3</sub>COONa"], "ans": 2, "formula": "Muối của bazơ mạnh (NaOH) + axit yếu (CH₃COOH) ⇒ Bazơ", "explain": "Ion CH₃COO⁻ thủy phân sinh ra OH⁻.", "note": ""}, {"id": "c7_20", "ch": 7, "num": 20, "text": "Sự thuỷ phân của muối phụ thuộc vào những yếu tố nào?", "opts": ["Bản chất", "Nồng độ", "Nhiệt độ", "Bản chất, nồng độ, nhiệt độ"], "ans": 3, "formula": "Cả 3: bản chất muối, nồng độ (pha loãng tăng), nhiệt độ (tăng T tăng)", "explain": "Chọn D.", "note": ""}, {"id": "c7_21", "ch": 7, "num": 21, "text": "Tích số tan của một muối chất phụ thuộc vào yếu tố nào?", "opts": ["Bản chất", "Nhiệt độ", "Bản chất, nhiệt độ", "Không có đáp án nào đúng"], "ans": 2, "formula": "Tích số tan T chỉ phụ thuộc bản chất và nhiệt độ", "explain": "Chọn C.", "note": ""}, {"id": "c7_22", "ch": 7, "num": 22, "text": "Thêm KI vào dung dịch PbI<sub>2</sub> thì độ tan thay đổi như thế nào?", "opts": ["Tăng", "Giảm", "Không thay đổi", "Tuỳ thuộc vào lượng KI thêm"], "ans": 1, "formula": "Hiệu ứng ion cùng tên (I⁻) ⇒ cân bằng lùi ⇒ độ tan GIẢM", "explain": "Tăng [I⁻] đẩy cân bằng PbI₂ ⇄ Pb²⁺ + 2I⁻ sang trái.", "note": ""}, {"id": "c7_23", "ch": 7, "num": 23, "text": "Tính độ tan của BaSO<sub>4</sub> trong nước nguyên chất biết tích số tan là 10<sup>−10</sup>", "opts": ["10<sup>−10</sup>", "10<sup>−5</sup>", "10<sup>−3</sup>", "10<sup>−1</sup>"], "ans": 1, "formula": "Muối AB: T = S² ⇒ S = √T", "explain": "S = √(10⁻¹⁰) = 10⁻⁵ M.", "note": ""}, {"id": "c7_24", "ch": 7, "num": 24, "text": "Khi pha loãng dung dịch để giảm nồng độ 10 lần ta làm thế nào?", "opts": ["Lấy 1 phần pha thêm 9 phần nước", "Lấy 1 phần pha thêm 10 phần nước", "Lấy 1 phần pha thêm 100 phần nước", "Lấy 1 phần pha thêm 99 phần nước"], "ans": 0, "formula": "V_sau = 10 · V_đầu ⇒ thêm 9 phần nước", "explain": "1 phần dung dịch + 9 phần nước = 10 phần tổng thể tích.", "note": ""}, {"id": "c7_25", "ch": 7, "num": 25, "text": "Điều kiện tạo thành (xuất hiện) kết tủa của CaSO<sub>4</sub>, T là tích số tan của CaSO<sub>4</sub> gọi K<sub>s</sub> = [Ca<sup>2+</sup>].[SO<sub>4</sub><sup>2−</sup>] là:", "opts": ["K<sub>s</sub> = T", "K<sub>s</sub> < T", "K<sub>s</sub> > T", "K<sub>s</sub> = T<sup>2</sup>"], "ans": 2, "formula": "K_s > T ⇒ Xuất hiện kết tủa", "explain": "K_s < T: chưa bão hòa; K_s = T: bão hòa.", "note": ""}, {"id": "c7_26", "ch": 7, "num": 26, "text": "Đặc điểm của hệ nhũ tương", "opts": ["Pha phân tán là lỏng; môi trường phân tán là lỏng", "Pha phân tán là rắn; môi trường phân tán là lỏng", "Pha phân tán là khí; môi trường phân tán là lỏng", "Pha phân tán là khí; môi trường phân tán là khí"], "ans": 0, "formula": "Nhũ tương: lỏng trong lỏng (VD: sữa, dầu–nước)", "explain": "Rắn trong lỏng là huyền phù; khí trong lỏng là bọt.", "note": ""}, {"id": "c7_27", "ch": 7, "num": 27, "text": "Hợp kim Sắt – Niken có thể được coi là dung dịch gì?", "opts": ["Dung dịch rắn", "Dung dịch lỏng", "Dung dịch khí", "Tất cả các đáp án"], "ans": 0, "formula": "Hợp kim đồng thể của kim loại = dung dịch rắn", "explain": "Chọn A.", "note": ""}, {"id": "c7_28", "ch": 7, "num": 28, "text": "Đương lượng gam của H<sub>2</sub>SO<sub>4</sub>:", "opts": ["49", "98", "1", "196"], "ans": 0, "formula": "E = M / n (với H₂SO₄ có 2 H⁺ ⇒ n = 2)", "explain": "E = 98 / 2 = 49.", "note": ""}, {"id": "c7_29", "ch": 7, "num": 29, "text": "Chứng nhận ROHS là chứng nhận nghiêm ngặt về hàm lượng 6 chất vô cùng độc hại có trong sản phẩm khi xuất hàng sang châu Âu và Bắc Mỹ. Theo bạn chất nào sau đây thuộc về 6 chất vô cùng độc?", "opts": ["Sắt", "Đồng", "Kali", "Chì"], "ans": 3, "formula": "6 chất RoHS: Pb (chì), Hg, Cd, Cr⁶⁺, PBB, PBDE", "explain": "Chọn D (Chì).", "note": ""}, {"id": "c7_30", "ch": 7, "num": 30, "text": "Khi hoà tan xà phòng trong nước ta nhận thấy hiệu ứng nhiệt quá trình này là gì?", "opts": ["Thu nhiệt", "Toả nhiệt", "Không thay đổi", "Tuỳ khối lượng ure"], "ans": 1, "formula": "Hòa tan xà phòng (bột giặt) làm nước ấm lên ⇒ tỏa nhiệt", "explain": "Chọn B.", "note": ""}, {"id": "c7_31", "ch": 7, "num": 31, "text": "Tại một nhiệt độ xác định, ở trạng thái cân bằng (dung dịch bão hoà) nồng độ của chất tan sẽ thế nào?", "opts": ["Không xác định", "Là hằng số", "Phụ thuộc vào áp suất", "Phụ thuộc vào thể tích"], "ans": 1, "formula": "Dung dịch bão hòa ở T cố định: nồng độ không đổi (hằng số)", "explain": "Chính là độ tan S ở nhiệt độ đó.", "note": ""}, {"id": "c7_32", "ch": 7, "num": 32, "text": "Độ điện ly được xác định bởi:", "opts": ["Tỷ số giữa số phân tử bị điện ly trên số phân tử hoà tan", "Tích số của số phân tử bị điện ly với số phân tử hoà tan", "Tổng số của số phân tử bị điện ly với số phân tử hoà tan", "Hiệu số của số phân tử bị điện ly với số phân tử hoà tan"], "ans": 0, "formula": "α = n_điện ly / n_hòa tan", "explain": "0 ≤ α ≤ 1.", "note": ""}, {"id": "c7_33", "ch": 7, "num": 33, "text": "“Phản ứng axit – bazo là phản ứng cho nhận điện tử, trong đó axit là phần tử nhận, bazo là phần tử cho” là định nghĩa của nhà khoa học nào?", "opts": ["Arrhenius", "Bronsted", "Lowry", "Lewis"], "ans": 3, "formula": "Lewis: cho – nhận cặp electron | Bronsted–Lowry: cho – nhận H⁺", "explain": "Chọn D (Lewis).", "note": ""}, {"id": "c7_34", "ch": 7, "num": 34, "text": "Tính pH của dung dịch gồm CH<sub>3</sub>COOH 0,1M và CH<sub>3</sub>COONa 0,01M biết pK<sub>A</sub> = 4,75", "opts": ["4,75", "3,75", "2,75", "1,75"], "ans": 1, "formula": "Dung dịch đệm axit: pH = pK_a + lg(C_m / C_a)", "explain": "pH = 4,75 + lg(0,01 / 0,1) = 4,75 − 1 = 3,75.", "note": ""}, {"id": "c7_35", "ch": 7, "num": 35, "text": "Tính pH của dung dịch gồm NH<sub>4</sub>OH 0,1M và NH<sub>4</sub>Cl 0,01M biết pK<sub>B</sub> = 4,75", "opts": ["10,25", "11,25", "12,25", "13,25"], "ans": 0, "formula": "Đệm bazơ: pOH = pK_b + lg(C_m / C_b) ⇒ pH = 14 − pOH", "explain": "pOH = 4,75 + lg(0,01 / 0,1) = 3,75 ⇒ pH = 14 − 3,75 = 10,25.", "note": ""}, {"id": "c7_36", "ch": 7, "num": 36, "text": "Các yếu tố ảnh hưởng tới sự thuỷ phân của muối", "opts": ["Bản chất", "Nồng độ, nhiệt độ", "pH", "Tất cả các đáp án"], "ans": 3, "formula": "Bản chất, nồng độ, nhiệt độ và pH môi trường", "explain": "Chọn D.", "note": ""}, {"id": "c8_1", "ch": 8, "num": 1, "text": "Phương trình Nernst tính điện thế điện cực được viết dưới dạng:", "opts": ["π = π<sup>0</sup> + (RT / nF) ln([oxh]/[kh])", "π = π<sup>0</sup> + (RT / nF) ln([kh]/[oxh])", "π = π<sup>0</sup> + (RT / nF) lg([oxh]/[kh])", "π = π<sup>0</sup> + (RT / nF) lg([kh]/[oxh])"], "ans": 0, "formula": "π = π° + (RT/nF)·ln([oxh]/[kh])", "explain": "Nhớ đúng 2 chỗ: hàm ln (cơ số e) và [oxh] nằm trên tử số.", "note": ""}, {"id": "c8_2", "ch": 8, "num": 2, "text": "Hằng số khí (R) và hằng số Faraday (F) có giá trị là:", "opts": ["0,082 at/mol.K và 9650 C", "8,314 J/mol.K và 96500 C", "8,314 J/mol.K và 956000 C", "0,082 J/mol.K và 956 C"], "ans": 1, "formula": "R = 8,314 J/(mol·K) | F = 96500 C/mol", "explain": "Hai hằng số chuẩn trong phương trình Nernst.", "note": ""}, {"id": "c8_3", "ch": 8, "num": 3, "text": "Ở 25°C, phương trình Nernst tính điện thế điện cực được viết dưới dạng:", "opts": ["π = π<sup>0</sup> + (0,059 / n) ln([oxh]/[kh])", "π = π<sup>0</sup> + (0,059 / n) ln([kh]/[oxh])", "π = π<sup>0</sup> + (0,059 / n) lg([oxh]/[kh])", "π = π<sup>0</sup> − (0,059 / n) lg([kh]/[oxh])"], "ans": 2, "formula": "Ở 25°C: π = π° + (0,059/n)·lg([oxh]/[kh])", "explain": "Khi nhân hệ số 2,303 vào RT/F (= 0,059), hàm đổi thành lg (cơ số 10) và [oxh] ở tử số → Chọn C.", "note": ""}, {"id": "c8_4", "ch": 8, "num": 4, "text": "Sức điện động của một pin tính được là E = 3 V. Kết luận nào sau đây là đúng:", "opts": ["Phản ứng sinh điện trong pin xảy ra theo chiều nghịch", "Phản ứng sinh điện trong pin ở trạng thái cân bằng", "Phản ứng sinh điện trong pin xảy ra theo chiều thuận", "Phản ứng sinh điện trong pin không tự phát."], "ans": 2, "formula": "E > 0 ⇒ ΔG = −nFE < 0 ⇒ Chiều thuận tự phát", "explain": "Chọn C.", "note": ""}, {"id": "c8_5", "ch": 8, "num": 5, "text": "Sức điện động của một pin tính được là E = −0,3 V. Kết luận nào sau đây là đúng:", "opts": ["Phản ứng sinh điện trong pin xảy ra theo chiều nghịch", "Phản ứng sinh điện trong pin ở trạng thái cân bằng", "Phản ứng sinh điện trong pin xảy ra theo chiều thuận", "Phản ứng sinh điện trong pin tự phát."], "ans": 0, "formula": "E < 0 ⇒ ΔG > 0 ⇒ Chiều nghịch", "explain": "Chọn A.", "note": ""}, {"id": "c8_6", "ch": 8, "num": 6, "text": "Sức điện động của một pin tính được là E = 0 V. Kết luận nào sau đây là đúng:", "opts": ["Phản ứng sinh điện trong pin xảy ra theo chiều nghịch", "Phản ứng sinh điện trong pin ở trạng thái cân bằng", "Phản ứng sinh điện trong pin xảy ra theo chiều thuận", "Phản ứng sinh điện trong pin tự phát."], "ans": 1, "formula": "E = 0 ⇒ ΔG = 0 ⇒ Trạng thái cân bằng", "explain": "Pin đã hết điện (cân bằng).", "note": ""}, {"id": "c8_7", "ch": 8, "num": 7, "text": "Cho giá trị các thế điện cực sau: π°<sub>Ni<sup>2+</sup>/Ni</sub> = −0,25(V); π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44(V). Sức điện động chuẩn của pin trên là:", "opts": ["−0,19 V", "−0,69 V", "0,19 V", "0,69 V"], "ans": 2, "formula": "E° = π°₊ − π°₋ (cực lớn trừ cực bé)", "explain": "E° = −0,25 − (−0,44) = 0,19 V.", "note": ""}, {"id": "c8_8", "ch": 8, "num": 8, "text": "Cho giá trị các thế điện cực sau: π°<sub>Sn<sup>2+</sup>/Sn</sub> = −0,14(V); π°<sub>Pb<sup>2+</sup>/Pb</sub> = −0,126(V). Sức điện động chuẩn của pin trên là:", "opts": ["0,226 V", "0,014 V", "−0,226 V", "−0,014 V"], "ans": 1, "formula": "E° = π°₊ − π°₋", "explain": "−0,126 > −0,14 ⇒ E° = −0,126 − (−0,14) = 0,014 V.", "note": ""}, {"id": "c8_9", "ch": 8, "num": 9, "text": "Cho giá trị các thế điện cực sau: π°<sub>Ag<sup>+</sup>/Ag</sub> = 0,80V; π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V. Sức điện động chuẩn của pin trên là:", "opts": ["1,14 V", "1,2 V", "0,46 V", "−0,34 V"], "ans": 2, "formula": "E° = π°₊ − π°₋", "explain": "E° = 0,80 − 0,34 = 0,46 V.", "note": ""}, {"id": "c8_10", "ch": 8, "num": 10, "text": "Cho giá trị các thế điện cực sau: π°<sub>Ni<sup>2+</sup>/Ni</sub> = −0,25(V); π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44(V). Biết pin được hình thành từ hai cặp oxi hoá khử trên. Phát biểu nào sau đây là đúng:", "opts": ["Ni là cực âm", "Tất cả các đáp án đều đúng", "Ni là cực dương", "Fe là cực dương"], "ans": 2, "formula": "π° lớn hơn là cực (+) | π° nhỏ hơn là cực (−)", "explain": "−0,25 > −0,44 ⇒ Ni là cực dương (+), Fe là cực âm (−).", "note": ""}, {"id": "c8_11", "ch": 8, "num": 11, "text": "Cho giá trị các thế điện cực sau: π°<sub>Sn<sup>2+</sup>/Sn</sub> = −0,14(V); π°<sub>Pb<sup>2+</sup>/Pb</sub> = −0,126(V). Biết pin được hình thành từ hai cặp oxi hoá khử trên. Phát biểu nào sau đây là đúng:", "opts": ["Sn là cực dương", "Pb là cực dương", "Pb là cực âm", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "π° lớn hơn là cực (+)", "explain": "−0,126 > −0,14 ⇒ Pb là cực dương (+), Sn là cực âm (−).", "note": ""}, {"id": "c8_12", "ch": 8, "num": 12, "text": "Biểu thức tính suất điện động chuẩn của một pin là:", "opts": ["E<sup>0</sup> = π<sup>0</sup><sub>+</sub> − π<sup>0</sup><sub>−</sub> (V)", "E<sup>0</sup> = π<sup>0</sup><sub>−</sub> − π<sup>0</sup><sub>+</sub> (V)", "E = π<sub>+</sub> − π<sub>−</sub> (V)", "E = π<sub>−</sub> − π<sub>+</sub> (V)"], "ans": 0, "formula": "Suất điện động chuẩn: có dấu số 0 ở cả E° và π°", "explain": "E° = π°₊ − π°₋ (cẩn thận bẫy C là không chuẩn).", "note": ""}, {"id": "c8_13", "ch": 8, "num": 13, "text": "Biểu thức tính ΔG của phản ứng hóa học xảy ra trong pin viết dưới dạng:", "opts": ["ΔG = −nFE<sup>0</sup>", "ΔG = −nFE", "ΔG = nFE<sup>0</sup>", "ΔG = nFE"], "ans": 1, "formula": "ΔG = −nFE (chuẩn: ΔG° = −nFE°)", "explain": "Đề hỏi ΔG (không có dấu °) nên dùng E.", "note": ""}, {"id": "c8_14", "ch": 8, "num": 14, "text": "Phát biểu nào sau đây là đúng:", "opts": ["Phản ứng oxy hóa luôn luôn xảy ra trên cực dương", "Phản ứng oxy hóa luôn luôn xảy ra trên catot", "Phản ứng khử luôn luôn xảy ra trên cực âm", "Phản ứng khử luôn luôn xảy ra trên catot"], "ans": 3, "formula": "Quy tắc bất biến: Anot = Oxi hóa | Catot = Khử", "explain": "Trong pin hay bình điện phân, catot luôn là nơi xảy ra sự khử.", "note": ""}, {"id": "c8_15", "ch": 8, "num": 15, "text": "Xét nửa phản ứng: Fe<sup>2+</sup> + 2e → Fe. Biết π<sup>0</sup> = −0,44 V. Thế điện cực π khi [Fe<sup>2+</sup>] = 0,1 M, tính ở 25°C là:", "opts": ["−0,4695 V", "−0,381 V", "−0,4105 V", "−0,499 V"], "ans": 0, "formula": "π = π° + (0,059/n)·lg[M^(n+)]", "explain": "π = −0,44 + (0,059/2)×lg(0,1) = −0,44 − 0,0295 = −0,4695 V.", "note": ""}, {"id": "c8_16", "ch": 8, "num": 16, "text": "Xét nửa phản ứng: Ag<sup>+</sup> + 1e → Ag. Biết π<sup>0</sup> = 0,8 V. Thế điện cực π khi [Ag<sup>+</sup>] = 0,01 M, tính ở 25°C là:", "opts": ["1,036 V", "0,564 V", "0,918 V", "0,682 V"], "ans": 3, "formula": "π = π° + (0,059/1)·lg(0,01)", "explain": "π = 0,8 + 0,059×(−2) = 0,8 − 0,118 = 0,682 V.", "note": ""}, {"id": "c8_17", "ch": 8, "num": 17, "text": "Xét nửa phản ứng: Sn<sup>4+</sup> + 4e → Sn. Biết π<sup>0</sup> = 0,005 V. Thế điện cực π khi [Sn<sup>4+</sup>] = 0,5 M, tính ở 25°C là:", "opts": ["5,6.10<sup>−3</sup> V", "−0,0128 V", "5,6.10<sup>−4</sup> V", "0,0128 V"], "ans": 2, "formula": "π = π° + (0,059/4)·lg(0,5)", "explain": "π = 0,005 + 0,01475×(−0,301) ≈ 0,00056 V = 5,6×10⁻⁴ V.", "note": ""}, {"id": "c8_18", "ch": 8, "num": 18, "text": "Xét nửa phản ứng: Sn<sup>2+</sup> + 2e → Sn. Biết π<sup>0</sup> = −0,14 V. Thế điện cực π khi [Sn<sup>2+</sup>] = 0,5 M, tính ở 25°C là:", "opts": ["0,1489 V", "−0,1489 V", "−0,1311 V", "0,1311 V"], "ans": 1, "formula": "π = π° + (0,059/2)·lg(0,5)", "explain": "π = −0,14 + 0,0295×(−0,301) ≈ −0,1489 V.", "note": ""}, {"id": "c8_19", "ch": 8, "num": 19, "text": "Xét nửa phản ứng: Ni<sup>2+</sup> + 2e → Ni. Biết π<sup>0</sup> = −0,25 V. Thế điện cực π khi [Ni<sup>2+</sup>] = 0,001 M, tính ở 25°C là:", "opts": ["−0,1615 V", "−0,073 V", "0,427 V", "−0,3385 V"], "ans": 3, "formula": "π = π° + (0,059/2)·lg(10⁻³)", "explain": "π = −0,25 + 0,0295×(−3) = −0,25 − 0,0885 = −0,3385 V.", "note": ""}, {"id": "c8_20", "ch": 8, "num": 20, "text": "Xét nửa phản ứng: Pb<sup>2+</sup> + 2e → Pb. Biết π<sup>0</sup> = −0,126 V. Thế điện cực π khi [Pb<sup>2+</sup>] = 10<sup>−5</sup> M, tính ở 25°C là:", "opts": ["−0,2735 V", "1,227 V", "1,038 V", "1,13 V"], "ans": 0, "formula": "π = π° + (0,059/2)·lg(10⁻⁵)", "explain": "π = −0,126 + 0,0295×(−5) = −0,126 − 0,1475 = −0,2735 V.", "note": ""}, {"id": "c8_21", "ch": 8, "num": 21, "text": "Cho giá trị các thế điện cực sau: π°<sub>Ni<sup>2+</sup>/Ni</sub> = −0,25(V); π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44(V). Phương trình phản ứng hóa học xảy ra trong pin ở điều kiện chuẩn là:", "opts": ["Ni + Fe → Ni<sup>2+</sup> + Fe<sup>2+</sup>", "Ni + Fe<sup>2+</sup> → Ni<sup>2+</sup> + Fe", "Ni<sup>2+</sup> + Fe → Fe<sup>2+</sup> + Ni", "Ni<sup>2+</sup> + Fe<sup>2+</sup> → Ni + Fe"], "ans": 2, "formula": "Quy tắc α: oxh mạnh (π° lớn) + khử mạnh (π° bé)", "explain": "Ni²⁺ (−0,25) + Fe (−0,44) → Ni + Fe²⁺.", "note": ""}, {"id": "c8_22", "ch": 8, "num": 22, "text": "Cho giá trị các thế điện cực sau: π°<sub>Sn<sup>2+</sup>/Sn</sub> = −0,14(V); π°<sub>Pb<sup>2+</sup>/Pb</sub> = −0,126(V). Phương trình phản ứng hóa học xảy ra trong pin ở điều kiện chuẩn là:", "opts": ["Sn + Pb → Sn<sup>2+</sup> + Pb<sup>2+</sup>", "Pb<sup>2+</sup> + Sn → Sn<sup>2+</sup> + Pb", "Pb + Sn<sup>2+</sup> → Pb<sup>2+</sup> + Sn", "Sn<sup>2+</sup> + Pb<sup>2+</sup> → Sn + Pb"], "ans": 1, "formula": "Quy tắc α: Pb²⁺ (−0,126) > Sn²⁺ (−0,14)", "explain": "Pb²⁺ + Sn → Sn²⁺ + Pb.", "note": ""}, {"id": "c8_23", "ch": 8, "num": 23, "text": "Cho giá trị các thế điện cực sau: π°<sub>Ag<sup>+</sup>/Ag</sub> = 0,80(V); π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34(V). Phương trình phản ứng hóa học xảy ra trong pin ở điều kiện chuẩn là:", "opts": ["2Ag + Cu<sup>2+</sup> → 2Ag<sup>+</sup> + Cu", "Ag<sup>+</sup> + Cu<sup>2+</sup> → Ag + Cu", "Ag + Cu → Ag<sup>+</sup> + Cu<sup>2+</sup>", "2Ag<sup>+</sup> + Cu → Cu<sup>2+</sup> + 2Ag"], "ans": 3, "formula": "Quy tắc α: Ag⁺ (0,80) + Cu (0,34)", "explain": "2Ag⁺ + Cu → Cu²⁺ + 2Ag.", "note": ""}, {"id": "c8_24", "ch": 8, "num": 24, "text": "Phát biểu nào sau đây là đúng với pin Galvani (Zn–Cu):", "opts": ["Dòng điện đi từ thanh Cu sang thanh Zn", "Dòng điện đi từ thanh Zn sang thanh Cu", "Electron đi từ thanh Cu sang thanh Zn", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "e đi từ (−) Zn → (+) Cu | Dòng điện đi ngược lại (+) Cu → (−) Zn", "explain": "Chọn A.", "note": ""}, {"id": "c8_25", "ch": 8, "num": 25, "text": "Phát biểu nào sau đây là đúng:", "opts": ["Phản ứng oxy hóa luôn luôn xảy ra trên anot", "Phản ứng oxy hóa luôn luôn xảy ra trên catot", "Phản ứng khử luôn luôn xảy ra trên cực âm", "Phản ứng khử luôn luôn xảy ra trên anot"], "ans": 0, "formula": "Anot = Oxi hóa | Catot = Khử", "explain": "Luôn đúng cho cả pin lẫn bình điện phân.", "note": ""}, {"id": "c8_26", "ch": 8, "num": 26, "text": "Cấu tạo của điện cực tiêu chuẩn hydro gồm:", "opts": ["Một bản cực Pd có phủ một lớp muội paladi, được nhúng vào dung dịch H<sub>2</sub>SO<sub>4</sub> có a<sub>H+</sub> = 1 ion gam/l.", "Một bản cực Pt có phủ một lớp muội platin, được nhúng vào dung dịch H<sub>2</sub>SO<sub>4</sub> có a<sub>H+</sub> = 1 ion gam/l.", "Một bản cực Pt có phủ một lớp muội platin, được nhúng vào dung dịch HCl có a<sub>H+</sub> = 1 ion gam/l.", "Một bản cực Pt có phủ một lớp muội platin, được nhúng vào dung dịch HNO<sub>3</sub> có a<sub>H+</sub> = 1 ion gam/l."], "ans": 2, "formula": "SHE: Pt (muội platin) + dd HCl (a_H+ = 1) + khí H₂ (1 atm)", "explain": "Chọn C.", "note": ""}, {"id": "c8_27", "ch": 8, "num": 27, "text": "Khi nhúng một thanh Pt vào trong hỗn hợp dung dịch FeCl<sub>3</sub>, FeCl<sub>2</sub> sẽ được 1 điện cực oxy hóa khử. Điện thế điện cực khi đó được tính theo biểu thức: ε = ε<sup>0</sup> + (2.10<sup>−4</sup>T/n)lg([Fe<sup>3+</sup>]/[Fe<sup>2+</sup>]). Trong đó n:", "opts": ["Là số điện tử trao đổi giữa dạng oxi hóa và dạng khử", "Là số điện tử trao đổi giữa Fe<sup>2+</sup> và Fe<sup>3+</sup>", "Bằng 1", "Tất cả các đáp án đều đúng."], "ans": 3, "formula": "Fe³⁺ + 1e ⇄ Fe²⁺ ⇒ n = 1", "explain": "Cả A, B, C đều đúng → Chọn D.", "note": ""}, {"id": "c8_28", "ch": 8, "num": 28, "text": "Phát biểu nào sau đây là đúng với pin nồng độ:", "opts": ["Nguyên nhân phát sinh dòng điện trong pin nồng độ là do có sự chênh lệch về nồng độ chất điện ly ở 2 điện cực.", "Quá trình phát sinh dòng điện chỉ dừng lại khi có sự cân bằng nồng độ chất điện ly", "Bản chất của quá trình phát sinh dòng điện là phản ứng oxy hóa khử xảy ra trên hai điện cực của cùng một cặp oxy hóa khử.", "Tất cả các đáp án đều đúng."], "ans": 3, "formula": "Pin nồng độ: cùng cặp oxh/kh, khác nồng độ chất điện ly", "explain": "Cả 3 ý A, B, C đều chính xác.", "note": ""}, {"id": "c8_29", "ch": 8, "num": 29, "text": "Cho pin Ag | AgNO<sub>3</sub> 1M || Cu(NO<sub>3</sub>)<sub>2</sub> 1M | Cu. Biết π°<sub>Ag<sup>+</sup>/Ag</sub> = 0,8V và π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V. Suất điện động của pin ở 25°C là:", "opts": ["0,4505 V", "1,14 V", "0,46 V", "0,4305 V"], "ans": 2, "formula": "Nồng độ đều 1M ⇒ E = E° = π°₊ − π°₋", "explain": "E = 0,80 − 0,34 = 0,46 V.", "note": ""}, {"id": "c8_30", "ch": 8, "num": 30, "text": "Cho: Fe<sup>3+</sup> + e = Fe<sup>2+</sup> (π° = +0,77V); Br<sub>2</sub> + 2e = 2Br<sup>−</sup> (π° = 1,08V); Cl<sub>2</sub> + 2e = 2Cl<sup>−</sup> (π° = 1,359V); I<sub>2</sub> + 2e = 2I<sup>−</sup> (π° = 0,536V). Ở điều kiện chuẩn Fe<sup>3+</sup> oxi hóa được halogenua nào thành halogen nguyên tố:", "opts": ["Br<sup>−</sup>", "Cl<sup>−</sup>", "I<sup>−</sup>", "Tất cả các đáp án đều đúng."], "ans": 2, "formula": "Điều kiện: π°(Fe³⁺/Fe²⁺) > π°(X₂/2X⁻)", "explain": "Chỉ có I₂/2I⁻ (0,536V < 0,77V) thỏa mãn ⇒ Fe³⁺ oxi hóa được I⁻ thành I₂.", "note": ""}, {"id": "c8_31", "ch": 8, "num": 31, "text": "Người ta cho dư bột Zn vào dung dịch CuSO<sub>4</sub> 1M. Biết π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V; π°<sub>Zn<sup>2+</sup>/Zn</sub> = −0,76V. Nồng độ Cu<sup>2+</sup> trong dung dịch lúc cân bằng là:", "opts": ["0 M", "0,1 M", "0,5 M", "1 M"], "ans": 0, "formula": "E° = 0,34 − (−0,76) = 1,10 V (rất lớn) ⇒ phản ứng hoàn toàn", "explain": "Zn dư đẩy hết Cu²⁺ ra khỏi dung dịch → [Cu²⁺] ≈ 0 M.", "note": ""}, {"id": "c8_32", "ch": 8, "num": 32, "text": "Người ta cho dư bột Cu vào dung dịch FeCl<sub>2</sub> 0,1M. Biết π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V; π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44V. Nồng độ Fe<sup>2+</sup> trong dung dịch lúc cân bằng là:", "opts": ["0 M", "0,1 M", "0,05M", "0,2 M"], "ans": 1, "formula": "π°(Cu²⁺/Cu) > π°(Fe²⁺/Fe) ⇒ Cu KHÔNG khử được Fe²⁺", "explain": "Phản ứng không xảy ra nên [Fe²⁺] giữ nguyên 0,1 M.", "note": ""}, {"id": "c8_33", "ch": 8, "num": 33, "text": "Cho lần lượt các thanh kim loại: Fe, Cu, Ag vào dung dịch HCl 1M. Biết π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44V; π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V; π°<sub>Ag<sup>+</sup>/Ag</sub> = 0,8V; π°<sub>2H<sup>+</sup>/H<sub>2</sub></sub> = 0V. Kim loại bị tan ra là:", "opts": ["Fe", "Cu", "Ag", "Tất cả các đáp án đều đúng"], "ans": 0, "formula": "Tan trong HCl ⇔ π° < 0 V", "explain": "Chỉ có Fe (−0,44V < 0) tan trong dung dịch HCl.", "note": ""}, {"id": "c8_34", "ch": 8, "num": 34, "text": "Cho lần lượt 2 thanh Zn và thanh Cu vào dung dịch FeSO<sub>4</sub> 1M. Biết π°<sub>Zn<sup>2+</sup>/Zn</sub> = −0,76V; π°<sub>Fe<sup>2+</sup>/Fe</sub> = −0,44V; π°<sub>Cu<sup>2+</sup>/Cu</sub> = 0,34V. Kim loại bị tan ra là:", "opts": ["Cả Zn và Cu", "Zn", "Cu", "Tất cả các đáp án đều đúng"], "ans": 1, "formula": "Đẩy được Fe²⁺ ⇔ π° < −0,44 V", "explain": "Chỉ có Zn (−0,76V < −0,44V) phản ứng và bị tan ra.", "note": ""}, {"id": "c8_35", "ch": 8, "num": 35, "text": "Khi điện phân dung dịch CuSO<sub>4</sub> với hai điện cực đồng. Hiện tượng xảy ra là:", "opts": ["Ở cực dương xuất hiện Cu bám trên điện cực", "Ở cực âm thanh đồng bị tan ra", "Ở cực dương thanh đồng bị tan ra", "Tất cả các đáp án đều đúng"], "ans": 2, "formula": "Điện cực tan: anot (+) xảy ra Cu → Cu²⁺ + 2e (tan ra)", "explain": "Ở catot (−) xảy ra Cu²⁺ + 2e → Cu (bám vào).", "note": ""}, {"id": "c8_36", "ch": 8, "num": 36, "text": "Khi điện phân dung dịch CuSO<sub>4</sub> với hai điện cực graphit. Hiện tượng xảy ra là:", "opts": ["Xuất hiện bọt khí ở cực âm", "Xuất hiện Cu bám trên điện cực dương", "Cực dương bị tan ra", "Xuất Cu bám lên cực âm"], "ans": 3, "formula": "Điện cực trơ: catot (−) khử Cu²⁺ thành Cu bám vào", "explain": "Cực dương (+) thoát khí O₂ (cực trơ không tan).", "note": ""}]};
+const STORAGE_KEY = 'hoa_dai_cuong_261_v1';
+
+// State
+let state = {
+  results: {},      // { qId: 'correct' | 'wrong' }
+  bookmarks: {},    // { qId: true }
+  streak: 0,
+  bestStreak: 0,
+  sound: true,
+  alwaysFormula: false,
+  lastChapter: null
+};
+
+// Active quiz session
+let session = {
+  mode: 'chapter', // 'chapter' | 'all' | 'review' | 'exam'
+  title: '',
+  questions: [],
+  index: 0,
+  answers: {},     // { qId: selectedIndex }
+  timerId: null,
+  secondsLeft: 0
+};
+
+let audioCtx = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function playTone(isOk) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (isOk) {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.16);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.24);
+    }
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+}
+
+function getChapter(id) {
+  return DATA.chapters.find(c => c.id === id);
+}
+
+function getReviewQuestions() {
+  return DATA.questions.filter(q => state.results[q.id] === 'wrong' || state.bookmarks[q.id]);
+}
+
+function updateHUD() {
+  const total = DATA.questions.length;
+  const correct = DATA.questions.filter(q => state.results[q.id] === 'correct').length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+
+  document.getElementById('hudMastered').textContent = correct + '/' + total;
+  document.getElementById('hudStreak').textContent = state.streak;
+  document.getElementById('reviewBadge').textContent = getReviewQuestions().length;
+
+  document.getElementById('homePctText').textContent = pct + '%';
+  document.getElementById('homeDoneCount').textContent = correct;
+  document.getElementById('homeRing').setAttribute('stroke-dasharray', pct + ', 100');
+
+  document.getElementById('soundOnIcon').classList.toggle('hidden', !state.sound);
+  document.getElementById('soundOffIcon').classList.toggle('hidden', state.sound);
+
+  const contBtn = document.getElementById('continueBtn');
+  if (state.lastChapter) {
+    const ch = getChapter(state.lastChapter);
+    if (ch) {
+      contBtn.textContent = 'Học tiếp Chương ' + ch.id;
+      contBtn.classList.remove('hidden');
+    }
+  } else {
+    contBtn.classList.add('hidden');
+  }
+}
+
+function switchView(name) {
+  ['viewChapters', 'viewQuiz', 'viewReview', 'viewExam', 'viewFormulas'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const active = btn.dataset.tab === name;
+    btn.classList.toggle('nav-pill-active', active);
+    btn.classList.toggle('text-slate-600', !active);
+  });
+
+  if (name !== 'quiz') clearExamTimer();
+
+  if (name === 'chapters') {
+    renderChapters();
+    document.getElementById('viewChapters').classList.remove('hidden');
+  } else if (name === 'quiz') {
+    document.getElementById('viewQuiz').classList.remove('hidden');
+  } else if (name === 'review') {
+    renderReviewList();
+    document.getElementById('viewReview').classList.remove('hidden');
+  } else if (name === 'exam') {
+    document.getElementById('examSetupCard').classList.remove('hidden');
+    document.getElementById('examResultCard').classList.add('hidden');
+    document.getElementById('viewExam').classList.remove('hidden');
+  } else if (name === 'formulas') {
+    renderFormulas(document.getElementById('formulaSearch').value);
+    document.getElementById('viewFormulas').classList.remove('hidden');
+  }
+  updateHUD();
+}
+
+function renderChapters() {
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = DATA.chapters.map(ch => {
+    const qs = DATA.questions.filter(q => q.ch === ch.id);
+    const done = qs.filter(q => state.results[q.id] === 'correct').length;
+    const wrong = qs.filter(q => state.results[q.id] === 'wrong').length;
+    const pct = Math.round((done / qs.length) * 100);
+    return `
+      <button data-ch="${ch.id}" class="ch-card text-left bg-white rounded-2xl border border-slate-200/90 hover:border-teal-400 hover:shadow-md p-4 sm:p-5 transition group flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${ch.color}">Chương ${ch.id}</span>
+            <span class="text-xs font-bold text-slate-500">${qs.length} câu${wrong ? ` · <span class="text-rose-600">${wrong} sai</span>` : ''}</span>
+          </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-teal-700 transition leading-snug">${ch.name}</h3>
+          <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-semibold text-slate-600 formula-chip">${ch.formulaSummary}</div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1">
+            <span>Đã thuộc ${done}/${qs.length}</span>
+            <span class="font-bold text-teal-700">${pct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${ch.color}"></div>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.ch-card').forEach(btn => {
+    btn.addEventListener('click', () => startChapter(Number(btn.dataset.ch)));
+  });
+}
+
+function startChapter(chId) {
+  const ch = getChapter(chId);
+  if (!ch) return;
+  state.lastChapter = chId;
+  saveState();
+  session = {
+    mode: 'chapter',
+    title: 'Chương ' + ch.id + ': ' + ch.short,
+    questions: DATA.questions.filter(q => q.ch === chId),
+    index: 0,
+    answers: {},
+    timerId: null,
+    secondsLeft: 0
+  };
+  document.getElementById('backLabel').textContent = 'Về danh sách chương';
+  openQuizSession();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startAllRandom() {
+  session = {
+    mode: 'all',
+    title: 'Luyện ngẫu nhiên (261 câu)',
+    questions: shuffle(DATA.questions),
+    index: 0,
+    answers: {},
+    timerId: null,
+    secondsLeft: 0
+  };
+  document.getElementById('backLabel').textContent = 'Về trang chủ';
+  openQuizSession();
+}
+
+function startReviewSession() {
+  const qs = getReviewQuestions();
+  if (!qs.length) return;
+  session = {
+    mode: 'review',
+    title: 'Ôn câu sai & đánh dấu',
+    questions: qs,
+    index: 0,
+    answers: {},
+    timerId: null,
+    secondsLeft: 0
+  };
+  document.getElementById('backLabel').textContent = 'Về kho câu sai';
+  openQuizSession();
+}
+
+function clearExamTimer() {
+  if (session.timerId) {
+    clearInterval(session.timerId);
+    session.timerId = null;
+  }
+}
+
+function startExamSession() {
+  clearExamTimer();
+  const picked = [];
+  // 5 questions per chapter = 40 questions evenly distributed
+  DATA.chapters.forEach(ch => {
+    const pool = shuffle(DATA.questions.filter(q => q.ch === ch.id));
+    picked.push(...pool.slice(0, 5));
+  });
+  session = {
+    mode: 'exam',
+    title: 'Thi thử 40 câu',
+    questions: shuffle(picked),
+    index: 0,
+    answers: {},
+    timerId: null,
+    secondsLeft: 45 * 60
+  };
+  document.getElementById('backLabel').textContent = 'Thoát thi thử';
+  openQuizSession();
+  updateTimerDisplay();
+  session.timerId = setInterval(() => {
+    session.secondsLeft--;
+    updateTimerDisplay();
+    if (session.secondsLeft <= 0) {
+      clearExamTimer();
+      showToast('Hết giờ! Đã tự động nộp bài.');
+      finishExam();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(Math.max(0, session.secondsLeft) / 60);
+  const s = Math.max(0, session.secondsLeft) % 60;
+  document.getElementById('examTimer').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function openQuizSession() {
+  const isExam = session.mode === 'exam';
+  document.getElementById('examTimerWrap').classList.toggle('hidden', !isExam);
+  document.getElementById('finishExamBtn').classList.toggle('hidden', !isExam);
+  document.getElementById('questionGridPanel').classList.add('hidden');
+  switchView('quiz');
+  renderQuestion();
+}
+
+function renderQuestionGrid() {
+  const grid = document.getElementById('questionGrid');
+  grid.innerHTML = session.questions.map((q, i) => {
+    const isCur = i === session.index;
+    const ans = session.answers[q.id];
+    const hasAns = ans !== undefined;
+    let cls = 'bg-slate-100 text-slate-700 border-slate-200';
+    if (hasAns) {
+      if (session.mode === 'exam') {
+        cls = 'bg-indigo-600 text-white border-indigo-600';
+      } else {
+        cls = (ans === q.ans) ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-rose-500 text-white border-rose-500';
+      }
+    } else if (state.bookmarks[q.id]) {
+      cls = 'bg-amber-100 text-amber-800 border-amber-300';
+    }
+    return `<button data-idx="${i}" class="qjump w-8 h-8 rounded-lg border text-xs font-bold transition ${cls} ${isCur ? 'ring-2 ring-teal-500 ring-offset-1' : ''}">${i + 1}</button>`;
+  }).join('');
+
+  grid.querySelectorAll('.qjump').forEach(btn => {
+    btn.addEventListener('click', () => {
+      session.index = Number(btn.dataset.idx);
+      renderQuestion();
+    });
+  });
+}
+
+function renderQuestion() {
+  const q = session.questions[session.index];
+  if (!q) return;
+  const ch = getChapter(q.ch);
+  const total = session.questions.length;
+
+  const badge = document.getElementById('qChapterBadge');
+  badge.textContent = 'Chương ' + ch.id + ' · ' + ch.short;
+  badge.style.background = ch.color;
+
+  document.getElementById('qCounterBadge').textContent = 'Câu ' + (session.index + 1) + ' / ' + total + ' (Đề #' + q.num + ')';
+  document.getElementById('qNoteBadge').classList.toggle('hidden', !q.note);
+
+  const bm = !!state.bookmarks[q.id];
+  document.getElementById('bookmarkIcon').textContent = bm ? '★' : '☆';
+  document.getElementById('bookmarkBtn').classList.toggle('bg-amber-50', bm);
+  document.getElementById('bookmarkBtn').classList.toggle('border-amber-300', bm);
+  document.getElementById('bookmarkBtn').classList.toggle('text-amber-700', bm);
+
+  // Progress bar
+  const answeredCount = Object.keys(session.answers).length;
+  document.getElementById('quizProgressBar').style.width = Math.round(((session.index + 1) / total) * 100) + '%';
+
+  // Always formula banner
+  const afBtn = document.getElementById('toggleAlwaysFormulaBtn');
+  afBtn.classList.toggle('bg-teal-600', state.alwaysFormula);
+  afBtn.classList.toggle('text-white', state.alwaysFormula);
+  afBtn.classList.toggle('border-teal-600', state.alwaysFormula);
+  afBtn.classList.toggle('bg-white', !state.alwaysFormula);
+  afBtn.classList.toggle('text-slate-700', !state.alwaysFormula);
+  document.getElementById('alwaysFormulaBox').classList.toggle('hidden', !state.alwaysFormula || session.mode === 'exam');
+  document.getElementById('alwaysFormulaText').textContent = q.formula;
+
+  // Question & Hint
+  document.getElementById('qText').innerHTML = q.text;
+  document.getElementById('hintWrap').classList.toggle('hidden', session.mode === 'exam' || state.alwaysFormula);
+  document.getElementById('hintBox').classList.add('hidden');
+  document.getElementById('hintBox').textContent = q.formula;
+
+  // Options
+  const letters = ['A', 'B', 'C', 'D'];
+  const selected = session.answers[q.id];
+  const answered = selected !== undefined;
+  const reveal = answered && session.mode !== 'exam';
+
+  const optsEl = document.getElementById('optionsContainer');
+  optsEl.innerHTML = q.opts.map((opt, idx) => {
+    let cls = 'bg-white border-slate-200 text-slate-800';
+    let badgeCls = 'bg-slate-100 text-slate-600';
+    if (session.mode === 'exam' && selected === idx) {
+      cls = 'bg-indigo-50 border-indigo-500 text-indigo-900';
+      badgeCls = 'bg-indigo-600 text-white';
+    } else if (reveal) {
+      if (idx === q.ans) {
+        cls = 'opt-correct';
+        badgeCls = 'bg-emerald-600 text-white';
+      } else if (idx === selected && selected !== q.ans) {
+        cls = 'opt-wrong';
+        badgeCls = 'bg-rose-600 text-white';
+      } else {
+        cls = 'bg-slate-50 border-slate-200 text-slate-500 opt-dim';
+      }
+    }
+    return `
+      <button data-opt="${idx}" ${reveal ? 'disabled' : ''} class="opt-btn w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border-2 font-medium text-sm sm:text-base ${cls}">
+        <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeCls}">${letters[idx]}</span>
+        <span class="pt-0.5 leading-snug">${opt}</span>
+      </button>
+    `;
+  }).join('');
+
+  optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleSelect(Number(btn.dataset.opt)));
+  });
+
+  // Feedback box
+  const fb = document.getElementById('feedbackBox');
+  if (reveal) {
+    const isOk = selected === q.ans;
+    fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+    fb.classList.add(isOk ? 'bg-emerald-50' : 'bg-rose-50', isOk ? 'border-emerald-200' : 'border-rose-200');
+    document.getElementById('feedbackHeader').innerHTML = isOk
+      ? '<span class="text-emerald-700">✓ Chính xác! Làm tốt lắm.</span>'
+      : '<span class="text-rose-700">✗ Chưa đúng — Đáp án đúng là <u>' + letters[q.ans] + '</u>.</span>';
+    document.getElementById('feedbackFormula').textContent = q.formula;
+    document.getElementById('feedbackExplain').textContent = q.explain;
+    const noteEl = document.getElementById('feedbackNote');
+    if (q.note) {
+      noteEl.textContent = '⚠️ Lưu ý: ' + q.note;
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.classList.add('hidden');
+    }
+  } else {
+    fb.classList.add('hidden');
+  }
+
+  // Prev / Next buttons
+  document.getElementById('prevBtn').disabled = session.index === 0;
+  const isLast = session.index === total - 1;
+  document.getElementById('nextBtn').textContent = isLast
+    ? (session.mode === 'exam' ? 'Xem lại câu đầu' : 'Hoàn thành ✓')
+    : 'Câu tiếp →';
+
+  renderQuestionGrid();
+}
+
+function handleSelect(optIdx) {
+  const q = session.questions[session.index];
+  if (!q) return;
+
+  if (session.mode === 'exam') {
+    session.answers[q.id] = optIdx;
+    renderQuestion();
+    return;
+  }
+
+  if (session.answers[q.id] !== undefined) return;
+  session.answers[q.id] = optIdx;
+
+  const isOk = optIdx === q.ans;
+  state.results[q.id] = isOk ? 'correct' : 'wrong';
+  if (isOk) {
+    state.streak++;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+  } else {
+    state.streak = 0;
+  }
+  saveState();
+  playTone(isOk);
+  updateHUD();
+  renderQuestion();
+}
+
+function finishExam() {
+  clearExamTimer();
+  let okCount = 0;
+  const byCh = {};
+  DATA.chapters.forEach(c => { byCh[c.id] = { ok: 0, total: 0, name: c.short, color: c.color }; });
+
+  session.questions.forEach(q => {
+    const sel = session.answers[q.id];
+    const ok = sel === q.ans;
+    byCh[q.ch].total++;
+    if (ok) {
+      okCount++;
+      byCh[q.ch].ok++;
+      state.results[q.id] = 'correct';
+    } else {
+      state.results[q.id] = 'wrong';
+    }
+  });
+  saveState();
+  updateHUD();
+
+  const score10 = ((okCount / session.questions.length) * 10).toFixed(2);
+  document.getElementById('examScoreBig').textContent = score10;
+  document.getElementById('examScoreSub').textContent = 'Đúng ' + okCount + ' / ' + session.questions.length + ' câu';
+
+  document.getElementById('examBreakdown').innerHTML = Object.keys(byCh).map(id => {
+    const item = byCh[id];
+    const pct = item.total ? Math.round((item.ok / item.total) * 100) : 0;
+    return `
+      <div class="flex items-center gap-3 text-xs sm:text-sm">
+        <span class="w-36 shrink-0 font-semibold text-slate-700 truncate">C${id}: ${item.name}</span>
+        <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct}%; background:${item.color}"></div>
+        </div>
+        <span class="w-12 text-right font-bold text-slate-800">${item.ok}/${item.total}</span>
+      </div>
+    `;
+  }).join('');
+
+  ['viewQuiz', 'examSetupCard'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('viewExam').classList.remove('hidden');
+  document.getElementById('examResultCard').classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const active = btn.dataset.tab === 'exam';
+    btn.classList.toggle('nav-pill-active', active);
+    btn.classList.toggle('text-slate-600', !active);
+  });
+}
+
+function renderReviewList() {
+  const list = getReviewQuestions();
+  const startBtn = document.getElementById('startReviewBtn');
+  startBtn.disabled = list.length === 0;
+  const container = document.getElementById('reviewList');
+  if (!list.length) {
+    container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Chưa có câu sai hoặc câu đánh dấu nào. Bạn đang làm rất tốt!</div>`;
+    return;
+  }
+  const letters = ['A', 'B', 'C', 'D'];
+  container.innerHTML = list.map(q => {
+    const isWrong = state.results[q.id] === 'wrong';
+    const isBm = !!state.bookmarks[q.id];
+    return `
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">C${q.ch} · Câu ${q.num}</span>
+            ${isWrong ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Làm sai</span>' : ''}
+            ${isBm ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">★ Đánh dấu</span>' : ''}
+          </div>
+          <div class="text-sm font-semibold text-slate-900 line-clamp-2">${q.text}</div>
+          <div class="text-xs font-medium text-teal-700 mt-1 formula-chip">Đáp án ${letters[q.ans]} · ${q.formula}</div>
+        </div>
+        <button data-qid="${q.id}" class="open-single-btn shrink-0 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-teal-50 text-xs font-bold text-teal-700 transition">Làm lại</button>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.open-single-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qs = getReviewQuestions();
+      const idx = qs.findIndex(x => x.id === btn.dataset.qid);
+      if (idx < 0) return;
+      session = {
+        mode: 'review',
+        title: 'Ôn câu sai & đánh dấu',
+        questions: qs,
+        index: idx,
+        answers: {},
+        timerId: null,
+        secondsLeft: 0
+      };
+      document.getElementById('backLabel').textContent = 'Về kho câu sai';
+      openQuizSession();
+    });
+  });
+}
+
+function renderFormulas(query) {
+  const kw = (query || '').trim().toLowerCase();
+  const container = document.getElementById('formulaList');
+  const html = DATA.chapters.map(ch => {
+    const items = ch.cheatsheet.filter(it => {
+      if (!kw) return true;
+      return (ch.name + ' ' + it.title + ' ' + it.formula + ' ' + it.tip).toLowerCase().includes(kw);
+    });
+    if (!items.length) return '';
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3 text-white font-extrabold text-sm sm:text-base flex items-center justify-between" style="background:${ch.color}">
+          <span>Chương ${ch.id}: ${ch.name}</span>
+          <button data-goch="${ch.id}" class="go-ch-btn px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition">Luyện ngay →</button>
+        </div>
+        <div class="divide-y divide-slate-100">
+          ${items.map(it => `
+            <div class="p-4 sm:px-5">
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">${it.title}</div>
+              <div class="text-sm sm:text-base font-bold text-slate-900 formula-chip mb-1.5">${it.formula}</div>
+              <div class="text-xs sm:text-sm text-teal-800 bg-teal-50/80 border border-teal-100 rounded-lg px-3 py-1.5">💡 ${it.tip}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+  container.innerHTML = html || `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Không tìm thấy công thức phù hợp với "${kw}".</div>`;
+  container.querySelectorAll('.go-ch-btn').forEach(btn => {
+    btn.addEventListener('click', () => startChapter(Number(btn.dataset.goch)));
+  });
+}
+
+// Event Wiring
+document.getElementById('brandBtn').addEventListener('click', () => switchView('chapters'));
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.tab));
+});
+document.getElementById('practiceAllBtn').addEventListener('click', startAllRandom);
+document.getElementById('continueBtn').addEventListener('click', () => {
+  if (state.lastChapter) startChapter(state.lastChapter);
+});
+document.getElementById('backHomeBtn').addEventListener('click', () => {
+  if (session.mode === 'review') switchView('review');
+  else switchView('chapters');
+});
+document.getElementById('soundToggleBtn').addEventListener('click', () => {
+  state.sound = !state.sound;
+  saveState();
+  updateHUD();
+  showToast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+});
+document.getElementById('toggleAlwaysFormulaBtn').addEventListener('click', () => {
+  state.alwaysFormula = !state.alwaysFormula;
+  saveState();
+  renderQuestion();
+});
+document.getElementById('toggleGridBtn').addEventListener('click', () => {
+  document.getElementById('questionGridPanel').classList.toggle('hidden');
+});
+document.getElementById('hintBtn').addEventListener('click', () => {
+  document.getElementById('hintBox').classList.toggle('hidden');
+});
+document.getElementById('bookmarkBtn').addEventListener('click', () => {
+  const q = session.questions[session.index];
+  if (!q) return;
+  if (state.bookmarks[q.id]) {
+    delete state.bookmarks[q.id];
+    showToast('Đã bỏ đánh dấu');
+  } else {
+    state.bookmarks[q.id] = true;
+    showToast('Đã lưu vào mục Câu sai / Đánh dấu');
+  }
+  saveState();
+  updateHUD();
+  renderQuestion();
+});
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (session.index > 0) {
+    session.index--;
+    renderQuestion();
+  }
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (session.index < session.questions.length - 1) {
+    session.index++;
+    renderQuestion();
+  } else if (session.mode === 'exam') {
+    session.index = 0;
+    renderQuestion();
+  } else {
+    showToast('Bạn đã hoàn thành lượt luyện này!');
+    switchView(session.mode === 'review' ? 'review' : 'chapters');
+  }
+});
+document.getElementById('finishExamBtn').addEventListener('click', finishExam);
+document.getElementById('startExamBtn').addEventListener('click', startExamSession);
+document.getElementById('retakeExamBtn').addEventListener('click', startExamSession);
+document.getElementById('reviewExamWrongBtn').addEventListener('click', () => switchView('review'));
+document.getElementById('examBackHomeBtn').addEventListener('click', () => switchView('chapters'));
+document.getElementById('startReviewBtn').addEventListener('click', startReviewSession);
+document.getElementById('formulaSearch').addEventListener('input', (e) => renderFormulas(e.target.value));
+
+// Reset Modal
+document.getElementById('resetProgressBtn').addEventListener('click', () => {
+  document.getElementById('resetModal').classList.remove('hidden');
+});
+document.getElementById('cancelResetBtn').addEventListener('click', () => {
+  document.getElementById('resetModal').classList.add('hidden');
+});
+document.getElementById('confirmResetBtn').addEventListener('click', () => {
+  state.results = {};
+  state.bookmarks = {};
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.lastChapter = null;
+  saveState();
+  document.getElementById('resetModal').classList.add('hidden');
+  renderChapters();
+  updateHUD();
+  showToast('Đã đặt lại toàn bộ tiến độ');
+});
+
+// Keyboard shortcuts when inside quiz
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('viewQuiz').classList.contains('hidden')) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'a' || k === '1') handleSelect(0);
+  else if (k === 'b' || k === '2') handleSelect(1);
+  else if (k === 'c' || k === '3') handleSelect(2);
+  else if (k === 'd' || k === '4') handleSelect(3);
+  else if (k === 'g') {
+    if (session.mode !== 'exam') document.getElementById('hintBox').classList.toggle('hidden');
+  } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+    document.getElementById('nextBtn').click();
+  } else if (e.key === 'ArrowLeft') {
+    document.getElementById('prevBtn').click();
+  }
+});
+
+// Init
+loadState();
+switchView('chapters');
+</script>
+</body>
+</html>
